@@ -28,7 +28,7 @@ export const liveChannels = [
   {
     id: "lofi-hip-hop", section: "radio", title: "Lofi Hip Hop", genre: "Batidas para estudar",
     schedule: "Rádio 24h", guide: "Lofi Girl",
-    video: "jfKfPfyJRdk", color: "#784224"
+    video: "rFZHOHl-L8A", color: "#784224"
   },
   {
     id: "synthwave", section: "radio", title: "Synthwave Radio", genre: "Eletrônica retrô",
