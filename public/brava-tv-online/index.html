@@ -129,6 +129,35 @@
     @media(max-width:700px){.topbar{height:auto;min-height:66px;flex-wrap:wrap;gap:8px 12px;padding:10px 0 8px}.topbar nav{order:3;display:flex;flex:0 0 100%;width:100%;min-width:0;gap:8px;padding:0 0 3px}.topbar nav a{flex:none;padding:7px 10px;border:1px solid #ffffff17;border-radius:999px;background:#ffffff08;font-size:11px}.tools{margin-left:auto}}
     @media(max-width:430px){.topbar{column-gap:6px;row-gap:6px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+    .topbar nav{gap:4px;min-width:0}
+    .topbar nav a{padding:8px 11px;border:1px solid transparent;border-radius:999px;color:#dce1e5}
+    .topbar nav a:hover,.topbar nav a[aria-current]{background:#233549;color:#b9eaff;border-color:#507790}
+    .voice-status:empty{display:none}
+    .hero{min-height:0}
+    .hero:before{background:radial-gradient(ellipse at 70% 80%,#214b56 0,transparent 55%),linear-gradient(105deg,#10172a,#162737 66%,#352943)}
+    .hero-inner{padding:19px 0;gap:22px;grid-template-columns:1.25fr .75fr}
+    h1{font-size:clamp(34px,4.5vw,54px);margin:0 0 7px}
+    .hero-copy>p{margin:0}.hero-actions{margin-top:13px;gap:8px}.hero-actions .btn{padding:9px 15px}
+    .feature-art{min-height:144px;border-radius:16px;transform:none;box-shadow:none}
+    .art-title{left:15px;bottom:12px}.art-title b{font-size:24px;margin-top:4px}.art-stamp{top:10px;left:12px;padding:4px 7px}
+    .section{padding-top:22px;--accent:#a3dcff}
+    #radio{--accent:#d4b2ff}#youtube{--accent:#ffba91}#filmes{--accent:#ffdb83}#minha-lista{--accent:#faa7c0}
+    .section-title{border-left:3px solid var(--accent);padding-left:9px}
+    .section-sub a,#watch-original{text-decoration:underline;color:#b5e6fb}
+    #watch-original{display:inline-block;margin-right:12px;font-weight:700;font-size:13px}
+    .rail{gap:10px;scrollbar-width:thin;scrollbar-color:#536268 transparent}
+    .rail::-webkit-scrollbar{display:block;height:5px}.rail::-webkit-scrollbar-thumb{background:#536268;border-radius:8px}
+    .tile{flex-basis:184px}.poster{min-height:200px}.tile.wide{flex-basis:222px}.tile.wide .poster{min-height:129px}
+    .live-card .poster{background:repeating-radial-gradient(circle at 108% -16%,transparent 0 14px,#ffffff18 15px 16px,transparent 17px 30px),linear-gradient(130deg,var(--station-color),#121b2a)}
+    .live-card .tile-info{flex-wrap:wrap;gap:4px 8px}.live-card .tile-info h3{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+    .live-card .favorite-toggle{margin-left:auto}
+    @media(max-width:700px){
+      html{scroll-padding-top:112px}.topbar nav{overflow-x:auto}
+      .hero-inner{grid-template-columns:1fr;gap:10px;padding:14px 0}.feature-art{min-height:68px;max-width:none}
+      .art-stamp{display:none}.art-title{bottom:12px}.art-title b{font-size:19px}.art-title br{display:none}.art-title br:after{content:" "}
+      .tile{flex-basis:159px}.poster{min-height:179px}.tile.wide{flex-basis:194px}.tile.wide .poster{min-height:120px}
+      .badge{font-size:8px;padding:4px 7px}.poster-play:after{width:32px;height:32px;top:8px;right:8px}
+    }
   </style>
 </head>
 <body>
@@ -137,7 +166,7 @@
     <div class="wrap topbar">
       <a class="brand" href="#inicio" aria-label="BRAVA TV, início"><span class="brand-mark">B</span><span>BRAVA TV<small>STREAMING GRATUITO</small></span></a>
       <nav aria-label="Menu principal">
-        <a href="/">Rádio Brava</a><a href="#minha-lista">Minha lista</a><a href="#ao-vivo">Ao vivo</a><a href="#youtube">YouTube ao vivo</a><a href="#filmes">Filmes</a><a href="#radio">Rádios</a>
+        <a href="#ao-vivo">Ao vivo</a><a href="#tv-aberta">TV aberta</a><a href="#radio">Rádios</a><a href="#youtube">Esportes e notícias</a><a href="#filmes">Filmes</a><a href="#minha-lista">Minha lista</a><a href="/">Rádio Brava ↗</a>
       </nav>
       <div class="tools">
         <label class="searchbox" aria-label="Buscar no catálogo"><span aria-hidden="true">⌕</span><input id="busca" type="search" placeholder="Buscar título" autocomplete="off"></label>
@@ -151,35 +180,36 @@
     <section class="hero" id="inicio" aria-labelledby="hero-title">
       <div class="wrap hero-inner">
         <div class="hero-copy">
-          <span class="eyebrow"><i class="live-dot"></i> sua programação começa aqui</span>
-          <h1 id="hero-title">Uma tela.<br>Mil histórias.</h1>
-          <p>BRAVA TV reúne canais ao vivo, jornalismo, esporte, clássicos e nostalgia em fileiras para explorar. Escolha um título e assista aqui mesmo.</p>
+          <h1 id="hero-title">Brava TV</h1>
+          <p>Canais ao vivo, rádios 24h e clássicos do cinema.</p>
           <div class="hero-actions">
-            <a class="btn btn-glass" href="#ao-vivo">◉ Explorar canais</a>
+            <a class="btn btn-primary" href="#ao-vivo">Assistir TV</a>
+            <a class="btn btn-glass" href="#radio">Ouvir rádio</a>
           </div>
-          <p class="hero-note">Reprodução por players oficiais. A disponibilidade pode variar por canal e país.</p>
         </div>
         <div class="feature-art">
           <span class="art-stamp">BRAVA · CLÁSSICOS</span>
-          <div class="art-title"><small>Faroeste · cinema mudo</small><b>The Great Train<br>Robbery</b></div>
+          <div class="art-title"><small>Faroeste · cinema mudo</small><b>The Great Train <br>Robbery</b></div>
           <button class="feature-play" type="button" data-play="youtube" data-id="the-great-train-robbery" data-title="The Great Train Robbery (1903) · acervo da Library of Congress" data-src="https://www.youtube-nocookie.com/embed/In3mRDX0uqk?autoplay=1&amp;rel=0" aria-label="Reproduzir The Great Train Robbery"></button>
         </div>
       </div>
     </section>
 
-    <section class="wrap section" id="minha-lista">
-      <div class="section-head"><div><h2 class="section-title">♡ Minha lista</h2><p class="section-sub">Seus favoritos ficam salvos neste aparelho.</p></div><span class="view-hint">Toque em ♡ em qualquer título</span></div>
-      <div class="rail" id="favoritesRail" aria-label="Títulos favoritos"></div>
-      <p class="collection-empty" id="favoritesEmpty">Sua lista começa quando você salvar seu primeiro título.</p>
-    </section>
-
-    <section class="wrap section" id="vistos-recentemente" hidden>
-      <div class="section-head"><div><h2 class="section-title">Assistidos recentemente</h2><p class="section-sub">Vídeos abertos por último neste aparelho.</p></div></div>
-      <div class="rail" id="recentRail" aria-label="Vídeos abertos recentemente"></div>
-    </section>
-
+    <template id="live-card">
+      <article class="tile wide searchable live-card">
+        <div class="poster"><span class="badge"></span><div class="poster-title"><small></small><b></b></div></div>
+        <div class="tile-info"><h3></h3><span></span></div>
+        <button type="button" class="tile-action" data-play="youtube">Abrir transmissão</button>
+      </article>
+    </template>
     <section class="wrap section" id="ao-vivo">
-      <div class="section-head"><div><h2 class="section-title"><i class="live-dot"></i> Canais ao vivo</h2><p class="section-sub">Abra a transmissão sem sair da BRAVA TV.</p></div><span class="view-hint">Deslize para ver mais canais →</span></div>
+      <div class="section-head"><div><h2 class="section-title">TV ao vivo no YouTube</h2>
+        <p class="section-sub">Assista pelo canal oficial. Algumas emissoras também fazem parte do <a href="https://www.samsung.com/br/tvs/smart-tv/samsung-tv-plus/" target="_blank" rel="noopener noreferrer">Samsung TV Plus no Brasil</a> ou do <a href="https://support.google.com/googletv/answer/11167990?hl=pt-BR" target="_blank" rel="noopener noreferrer">Google TV Freeplay nos EUA</a>.</p>
+      </div></div>
+      <div id="live-tv-rail" class="rail" aria-label="Transmissões das emissoras no YouTube"></div>
+    </section>
+    <section class="wrap section" id="tv-aberta">
+      <div class="section-head"><div><h2 class="section-title">TV aberta e pública</h2><p class="section-sub">Abra a transmissão sem sair da BRAVA TV.</p></div><span class="view-hint">Deslize para ver mais canais →</span></div>
       <div class="rail">
         <article class="tile searchable" data-search="tv camara ao vivo política notícias brasil documentários">
           <div class="poster" style="--art:linear-gradient(145deg,#16243c,#1c6672 52%,#17241c)"><span class="badge"><i class="live-dot"></i> Ao vivo</span><span class="poster-code">TV</span><div class="poster-title"><small>Brasil · público</small><b>TV Câmara</b><em>Notícias, debates e documentários</em></div></div>
@@ -205,7 +235,7 @@
     </section>
 
     <section class="wrap section" id="youtube">
-      <div class="section-head"><div><h2 class="section-title">YouTube ao vivo</h2><p class="section-sub">Partidas publicadas e transmissões oficiais no YouTube; a programação ao vivo varia por canal.</p></div><span class="view-hint">Player oficial · programação conforme o canal</span></div>
+      <div class="section-head"><div><h2 class="section-title">Esportes e jornalismo</h2><p class="section-sub">Jogos completos, coberturas e programas das emissoras no YouTube.</p></div><span class="view-hint">Player oficial · programação conforme o canal</span></div>
       <div class="rail">
         
         <article class="tile wide searchable" data-search="canal goat futebol esporte ao vivo gratuito youtube">
@@ -254,13 +284,24 @@
     </section>
 
     <section class="wrap section" id="radio">
-      <div class="section-head"><div><h2 class="section-title">Rádio e companhia</h2><p class="section-sub">O áudio também fica dentro do player quando a emissora autoriza a incorporação.</p></div></div>
-      <div class="rail">
+      <div class="section-head"><div><h2 class="section-title">Rádios ao vivo</h2><p class="section-sub">Música contínua, concertos e notícias em português.</p></div></div>
+      <div id="radio-rail" class="rail">
         <article class="tile wide searchable" data-search="rádio mec música clássica jazz cultura ebc">
           <div class="poster" style="--art:linear-gradient(140deg,#253629,#6b8747 55%,#baa05b)"><span class="badge">Rádio pública</span><span class="poster-code">♫</span><div class="poster-title"><small>EBC · cultura</small><b>Rádio MEC</b><em>Música, concerto e programação cultural</em></div></div>
           <div class="tile-info"><h3>Rádio MEC</h3><span>Ao vivo</span></div><button class="tile-action" type="button" data-play="frame" data-title="Rádio MEC FM · transmissão da EBC" data-src="https://aovivo.ebc.com.br/embed-audio.html?emissora=radio-mec-fm---rio-de-janeiro">▶ Ouvir no player</button>
         </article>
 </div>
+    </section>
+
+    <section class="wrap section" id="minha-lista">
+      <div class="section-head"><div><h2 class="section-title">♡ Minha lista</h2><p class="section-sub">Seus favoritos ficam salvos neste aparelho.</p></div><span class="view-hint">Toque em ♡ em qualquer título</span></div>
+      <div class="rail" id="favoritesRail" aria-label="Títulos favoritos"></div>
+      <p class="collection-empty" id="favoritesEmpty">Sua lista começa quando você salvar seu primeiro título.</p>
+    </section>
+
+    <section class="wrap section" id="vistos-recentemente" hidden>
+      <div class="section-head"><div><h2 class="section-title">Assistidos recentemente</h2><p class="section-sub">Vídeos abertos por último neste aparelho.</p></div></div>
+      <div class="rail" id="recentRail" aria-label="Vídeos abertos recentemente"></div>
     </section>
 
     <section class="wrap section">
@@ -275,19 +316,38 @@
   <dialog id="player" aria-labelledby="playerTitle">
     <div class="player-top"><div class="player-meta"><b id="playerTitle">Reproduzindo na BRAVA TV</b><small id="playerSub">Player oficial incorporado</small></div><button class="close-player" id="closePlayer" type="button" aria-label="Fechar player">×</button></div>
     <div class="player-frame" id="playerFrame"></div>
-    <div class="player-caption">O vídeo é fornecido pelo player oficial da emissora ou plataforma. Se a transmissão estiver indisponível, o canal pode não estar ao vivo ou pode limitar incorporação.</div>
+    <div class="player-caption"><a id="watch-original" target="_blank" rel="noopener noreferrer" hidden>Abrir no YouTube ↗</a>O vídeo é fornecido pelo player oficial da emissora ou plataforma. Se a transmissão estiver indisponível, o canal pode não estar ao vivo ou pode limitar incorporação.</div>
   </dialog>
 
-  <script>
+  <script type="module">
+    import { liveChannels } from "/brava-tv-online/live-catalog.js";
+
     (function(){
       var search=document.getElementById("busca"),dialog=document.getElementById("player"),frame=document.getElementById("playerFrame");
       var playerTitle=document.getElementById("playerTitle"),playerSub=document.getElementById("playerSub");
       var favoritesRail=document.getElementById("favoritesRail"),recentRail=document.getElementById("recentRail");
       var favoritesEmpty=document.getElementById("favoritesEmpty"),recentSection=document.getElementById("vistos-recentemente");
       var favoriteKey="brava-tv-online:v1:favorites",recentKey="brava-tv-online:v1:recent";
+      const liveTemplate = document.getElementById("live-card");
+      for (const station of liveChannels) {
+        const card = liveTemplate.content.firstElementChild.cloneNode(true);
+        card.dataset.id = station.id;
+        card.dataset.search = [station.title, station.genre, station.schedule, station.guide, "YouTube ao vivo"].join(" ");
+        card.style.setProperty("--station-color", station.color);
+        card.querySelector(".badge").textContent = station.schedule;
+        card.querySelector(".poster-title small").textContent = station.genre;
+        card.querySelector(".poster-title b").textContent = station.title;
+        card.querySelector(".tile-info h3").textContent = station.title;
+        card.querySelector(".tile-info span").textContent = station.guide;
+        const button = card.querySelector(".tile-action");
+        button.dataset.title = station.title;
+        button.dataset.src = station.embed;
+        button.dataset.watch = station.watch;
+        document.getElementById(station.section === "tv" ? "live-tv-rail" : "radio-rail").append(card);
+      }
       var sourceCards=Array.prototype.slice.call(document.querySelectorAll(".tile.searchable")),sourceById=new Map();
       function slug(value){return value.toLocaleLowerCase("pt-BR").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
-      sourceCards.forEach(function(card){var title=card.querySelector(".tile-info h3"),id=card.getAttribute("data-id")||(title?slug(title.textContent.trim()):""),oldPlay=card.querySelector(".tile-action"),poster=card.querySelector(".poster");if(oldPlay&&!oldPlay.disabled&&oldPlay.hasAttribute("data-src")&&poster){var playButton=document.createElement("button");playButton.type="button";playButton.className="poster-play";["data-play","data-title","data-src","data-id"].forEach(function(name){var value=oldPlay.getAttribute(name);if(value)playButton.setAttribute(name,value);});playButton.setAttribute("aria-label","Reproduzir "+(title?title.textContent.trim():"vídeo"));poster.appendChild(playButton);card.classList.add("has-player");}else card.classList.add("no-player");if(oldPlay)oldPlay.remove();if(id){card.setAttribute("data-id",id);sourceById.set(id,card);}});
+      sourceCards.forEach(function(card){var title=card.querySelector(".tile-info h3"),id=card.getAttribute("data-id")||(title?slug(title.textContent.trim()):""),oldPlay=card.querySelector(".tile-action"),poster=card.querySelector(".poster");if(oldPlay&&!oldPlay.disabled&&oldPlay.hasAttribute("data-src")&&poster){var playButton=document.createElement("button");playButton.type="button";playButton.className="poster-play";["data-play","data-title","data-src","data-id","data-watch"].forEach(function(name){var value=oldPlay.getAttribute(name);if(value)playButton.setAttribute(name,value);});playButton.setAttribute("aria-label","Reproduzir "+(title?title.textContent.trim():"vídeo"));poster.appendChild(playButton);card.classList.add("has-player");}else card.classList.add("no-player");if(oldPlay)oldPlay.remove();if(id){card.setAttribute("data-id",id);sourceById.set(id,card);}});
       function readList(key){try{var value=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(value)?value.filter(function(x){return typeof x==="string";}):[];}catch(error){return [];}}
       function writeList(key,value){try{localStorage.setItem(key,JSON.stringify(value));}catch(error){}}
       var favorites=new Set(readList(favoriteKey)),recent=readList(recentKey).filter(function(id){return sourceById.has(id);}).slice(0,8);
@@ -297,7 +357,21 @@
       sourceCards.forEach(function(card){if(card.querySelector(".favorite-toggle"))return;var id=card.getAttribute("data-id"),info=card.querySelector(".tile-info");if(!id||!card.querySelector(".poster-play")||!info)return;var button=document.createElement("button");button.type="button";button.className="favorite-toggle";button.setAttribute("data-favorite",id);info.appendChild(button);});
       function applySearch(){var term=(search.value||"").trim().toLocaleLowerCase("pt-BR");document.querySelectorAll(".searchable").forEach(function(card){card.hidden=!!term&&!(card.innerText+" "+(card.getAttribute("data-search")||"")).toLocaleLowerCase("pt-BR").includes(term);});document.querySelectorAll("main .section").forEach(function(section){var items=section.querySelectorAll(".searchable");if(section.id==="minha-lista"||section.id==="vistos-recentemente"){section.hidden=!!term&&!Array.prototype.some.call(items,function(item){return !item.hidden;});return;}if(items.length)section.hidden=!!term&&!Array.prototype.some.call(items,function(item){return !item.hidden;});});}
       function remember(id){if(!id||!sourceById.has(id))return;recent=[id].concat(recent.filter(function(saved){return saved!==id;})).slice(0,8);writeList(recentKey,recent);renderCollections();applySearch();}
-      function openPlayer(button){var src=button.getAttribute("data-src");if(!src)return;var card=button.closest(".tile"),id=button.getAttribute("data-id")||(card&&card.getAttribute("data-id"));remember(id);var type=button.getAttribute("data-play"),title=button.getAttribute("data-title")||"Reproduzindo na BRAVA TV";playerTitle.textContent=title;playerSub.textContent=type==="youtube"?"Player oficial do YouTube":type==="archive"?"Filme de domínio público · Internet Archive":"Player oficial incorporado";var iframe=document.createElement("iframe");iframe.src=src.replace(/&amp;/g,"&");iframe.title=title;iframe.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";iframe.allowFullscreen=true;iframe.referrerPolicy="strict-origin-when-cross-origin";frame.replaceChildren(iframe);if(typeof dialog.showModal==="function")dialog.showModal();else dialog.setAttribute("open","");}
+      function updateWatchLink(button) {
+        const link = document.getElementById("watch-original");
+        const url = new URL(button.dataset.src);
+        const video = url.pathname.split("/").pop();
+        let watch = button.dataset.watch;
+        if (!watch && button.dataset.play === "youtube") {
+          const channel = url.searchParams.get("channel");
+          watch = channel ? "https://www.youtube.com/channel/" + encodeURIComponent(channel) + "/live"
+                          : "https://www.youtube.com/watch?v=" + encodeURIComponent(video);
+        }
+        link.hidden = !watch;
+        if (watch) link.href = watch;
+        else link.removeAttribute("href");
+      }
+      function openPlayer(button){updateWatchLink(button);var src=button.getAttribute("data-src");if(!src)return;var card=button.closest(".tile"),id=button.getAttribute("data-id")||(card&&card.getAttribute("data-id"));remember(id);var type=button.getAttribute("data-play"),title=button.getAttribute("data-title")||"Reproduzindo na BRAVA TV";playerTitle.textContent=title;playerSub.textContent=type==="youtube"?"Player oficial do YouTube":type==="archive"?"Filme de domínio público · Internet Archive":"Player oficial incorporado";var iframe=document.createElement("iframe");iframe.src=src.replace(/&amp;/g,"&");iframe.title=title;iframe.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";iframe.allowFullscreen=true;iframe.referrerPolicy="strict-origin-when-cross-origin";frame.replaceChildren(iframe);if(typeof dialog.showModal==="function")dialog.showModal();else dialog.setAttribute("open","");}
       document.addEventListener("click",function(event){var fav=event.target.closest(".favorite-toggle");if(fav){var id=fav.getAttribute("data-favorite");if(favorites.has(id))favorites.delete(id);else favorites.add(id);writeList(favoriteKey,Array.from(favorites));renderCollections();applySearch();return;}var play=event.target.closest("[data-play]");if(play)openPlayer(play);});
       search.addEventListener("input",applySearch);
       function closePlayer(){frame.replaceChildren();if(dialog.open)dialog.close();else dialog.removeAttribute("open");}
@@ -305,7 +379,24 @@
       document.addEventListener("keydown",function(event){if(event.key==="Escape"&&dialog.open){closePlayer();return;}if(event.key!=="ArrowLeft"&&event.key!=="ArrowRight")return;var tile=event.target.closest&&event.target.closest(".tile");if(!tile||event.target.matches("input,textarea"))return;var rail=tile.closest(".rail");if(!rail)return;var tiles=Array.prototype.slice.call(rail.querySelectorAll(".tile:not([hidden])")),index=tiles.indexOf(tile),step=event.key==="ArrowRight"?1:-1,next=index+step;while(next>=0&&next<tiles.length){var target=tiles[next].querySelector(".poster-play:not(:disabled),.favorite-toggle");if(target){event.preventDefault();target.focus();break;}next+=step;}});
       var voiceButton=document.getElementById("voiceSearch"),voiceStatus=document.getElementById("voiceStatus"),Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
       if(Recognition){var recognition=new Recognition(),listening=false;recognition.lang="pt-BR";recognition.interimResults=false;recognition.maxAlternatives=1;recognition.onstart=function(){listening=true;voiceButton.classList.add("listening");voiceButton.setAttribute("aria-pressed","true");voiceStatus.textContent="Ouvindo… diga o título ou canal.";};recognition.onresult=function(event){search.value=event.results[0][0].transcript;applySearch();voiceStatus.textContent="Busca por voz: "+search.value;};recognition.onerror=function(event){voiceStatus.textContent=event.error==="not-allowed"||event.error==="service-not-allowed"?"Permita o microfone nas configurações do navegador.":"Não consegui reconhecer a fala. Tente novamente.";};recognition.onend=function(){listening=false;voiceButton.classList.remove("listening");voiceButton.setAttribute("aria-pressed","false");if(voiceStatus.textContent.indexOf("Ouvindo")===0)voiceStatus.textContent="Nenhuma fala reconhecida.";};voiceButton.addEventListener("click",function(){if(listening){recognition.stop();return;}voiceStatus.textContent="";try{recognition.start();}catch(error){voiceStatus.textContent="A pesquisa por voz já está em andamento.";}});}else{voiceButton.addEventListener("click",function(){voiceStatus.textContent="Busca por voz não disponível neste navegador.";});}
+      const menuLinks = Array.from(document.querySelectorAll('nav a[href^="#"]'));
+      function markSection() {
+        const line = document.querySelector("header").getBoundingClientRect().bottom + 45;
+        const current = menuLinks.filter(link => document.querySelector(link.hash).getBoundingClientRect().top <= line && !document.querySelector(link.hash).hidden)
+          .sort((a, b) => document.querySelector(b.hash).offsetTop - document.querySelector(a.hash).offsetTop)[0];
+        for (const link of menuLinks) {
+          if (link === current) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        }
+      }
+      let scheduled = false;
+      window.addEventListener("scroll", () => {
+        if (scheduled) return;
+        scheduled = true;
+        requestAnimationFrame(() => { markSection(); scheduled = false; });
+      }, { passive: true });
       renderCollections();
+      markSection();
     }());
   </script>
 </body>
