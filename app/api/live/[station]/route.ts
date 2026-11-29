@@ -1,33 +1,33 @@
 import { liveChannels } from "@/public/brava-tv-online/live-catalog";
+import { checkLive } from "@/lib/liveBroadcast";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 45;
 
 export async function GET(_request: Request, { params }: { params: { station: string } }) {
-  const station = liveChannels.find(item => item.id === params.station);
-  if (!station?.channel) return new Response(null, { status: 404 });
-
-  // The broadcaster can start a new video without changing its public /live link.
-  let video = station.video;
-  try {
-    const response = await fetch(station.watch, {
-      cache: "no-store",
-      signal: AbortSignal.timeout(4000),
-      headers: { "Accept-Language": "en" },
-    });
-    if (response.ok) {
-      const page = await response.text();
-      const current = page.match(/<link\b[^>]*\brel="canonical"[^>]*\bhref="https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})"/i);
-      if (current && page.includes('"isLive":true')) video = current[1];
+  if (params.station === "status") {
+    const stations = [...liveChannels];
+    const states: Record<string, string> = {};
+    async function worker() {
+      let item;
+      while ((item = stations.shift())) states[item.id] = (await checkLive(item)).state;
     }
-  } catch {
-    // Use the last verified broadcast if the channel page cannot be reached.
+    await Promise.all(Array.from({ length: 8 }, worker));
+    return Response.json({ states }, {
+      headers: { "Cache-Control": "public, max-age=0, s-maxage=30" },
+    });
   }
+  const station = liveChannels.find(item => item.id === params.station);
+  if (!station) return new Response(null, { status: 404 });
 
-  return new Response(null, {
-    status: 302,
-    headers: {
-      Location: "https://www.youtube-nocookie.com/embed/" + video + "?autoplay=1",
-      "Cache-Control": "public, max-age=0, s-maxage=180",
-    },
+  const result = await checkLive(station);
+  if (result.state === "live") {
+    return new Response(null, { status: 302, headers: { Location: result.embed, "Cache-Control": "no-store" } });
+  }
+  const message = result.state === "offline"
+    ? "A emissora está fora do ar agora."
+    : "Não foi possível confirmar uma transmissão ao vivo desta emissora.";
+  return new Response(`<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brava TV</title><body style="margin:0;display:grid;place-items:center;min-height:100vh;background:#101412;color:white;font:16px system-ui;text-align:center"><p>${message}</p></body></html>`, {
+    status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
   });
 }
