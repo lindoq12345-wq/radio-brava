@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import YouTubeRadio from "@/components/YouTubeRadio";
 import { Heart, List, Loader2, Map as MapIcon, Shuffle } from "lucide-react";
 import { useMemo, useState } from "react";
 import Filters from "@/components/Filters";
@@ -86,13 +86,13 @@ export default function HomePage() {
 
   return (
     <main className="mx-auto max-w-5xl px-4 pb-44 pt-6">
-      <header className="mb-6 flex items-center justify-between gap-3">
+      <header className="mb-3 flex items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-extrabold tracking-tight">
             Rádio <span className="text-brand-500">Brava</span>
           </h1>
           <p className="text-sm text-zinc-500 dark:text-zinc-400">
-            Rádios do mundo todo. Sem anúncios, sem cadastro.
+            Estações do mundo todo e transmissões no YouTube.
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -101,13 +101,15 @@ export default function HomePage() {
         </div>
       </header>
 
-      <nav className="mb-6 flex gap-2 overflow-x-auto pb-1" aria-label="Navegação BRAVA">
-        <Link href="/brava-tv-online" className="inline-flex h-10 shrink-0 items-center rounded-lg bg-brand-500 px-4 text-sm font-semibold text-white hover:opacity-90">
-          BRAVA TV · Filmes e esportes
-        </Link>
+      <nav className="mb-4 flex flex-wrap gap-2 text-sm font-semibold" aria-label="Navegação Brava">
+        <a className="rounded-full bg-teal-800 px-4 py-2 text-white hover:bg-teal-700" href="#estacoes">Estações</a>
+        <a className="rounded-full bg-purple-800 px-4 py-2 text-white hover:bg-purple-700" href="#youtube-radio">Rádios no YouTube</a>
+        <a className="rounded-full bg-rose-800 px-4 py-2 text-white hover:bg-rose-700" href="/brava-tv-online/index.html#ao-vivo">Brava TV ao vivo</a>
       </nav>
 
-      <div className="space-y-3">
+      <YouTubeRadio />
+
+      <div id="estacoes" className="scroll-mt-4 space-y-3">
         <SearchBar value={query} onChange={setQuery} />
         <Filters country={country} tag={tag} onCountry={setCountry} onTag={setTag} />
 
