@@ -1,16 +1,15 @@
 # BRAVA TV Online
 
-Uma experiência de streaming gratuita com canais, jornalismo, esporte, clássicos, nostalgia, doramas e rádio.
+Streaming gratuito com canais de TV pública, jornalismo e esportes. O atalho Rádio Brava abre o site separado de rádio.
 
 ## Recursos
 
 - Página estática em `index.html`, servida pelo Next.js em `/brava-tv-online/`.
-- Players oficiais abrem na própria página. **Janela flutuante** usa o modo nativo do navegador para vídeo direto quando disponível. Para players incorporados, ou se o modo nativo não estiver disponível, mantém o mesmo vídeo em uma miniatura no canto da página. Essa miniatura não fica sobre outros apps. **Ampliar** restaura sem recarregar. A Rádio MEC é somente áudio.
+- Players oficiais abrem na própria página. **Janela flutuante** usa o modo nativo do navegador para vídeo direto quando disponível. Para players incorporados, ou se o modo nativo não estiver disponível, mantém o mesmo vídeo em uma miniatura no canto da página. Essa miniatura não fica sobre outros apps. **Ampliar** restaura sem recarregar.
 - Busca por texto e voz em português do Brasil, se o navegador oferecer suporte.
 - Favoritos e vídeos abertos recentemente são guardados localmente no aparelho, sem conta.
 - Navegação dos cards por teclado/controle.
 - Cards sem player web público mostram essa limitação e não abrem links externos.
-- PineDrama, Sua Novela e Melolo são listados como categorias sem reprodução web integrada.
 
 ## Hospedagem gratuita
 
@@ -18,7 +17,7 @@ O diretório é publicado pelo projeto Rádio Brava na Vercel em `/brava-tv-onli
 
 ## Reprodução ao vivo
 
-- A grade tem programação em português e separa TV pública, notícias, esportes e rádio.
+- A grade tem programação em português e separa TV pública, notícias e esportes.
 - A confirmação do sinal consulta a emissora; no YouTube também confere o vídeo específico, em vez de confiar só no selo da lista.
 - O clique faz nova checagem. Para feeds oficiais HLS com acesso público, o vídeo pode tocar no player da Brava e mantém o player da emissora como alternativa. Se a transmissão terminar ou não permitir incorporação, a janela explica o motivo e permite tentar de novo.
 - Use a opção **Consultar situação dos canais** para ver inclusive os canais que não estão no ar.
