@@ -15,3 +15,13 @@ Uma experiência de streaming gratuita com canais, jornalismo, esporte, clássic
 ## Hospedagem gratuita
 
 O diretório é publicado pelo projeto Rádio Brava na Vercel em `/brava-tv-online/`. O deploy de produção vem da branch principal no plano Hobby gratuito.
+
+## Reprodução ao vivo
+
+- A grade tem programação em português e separa TV pública, notícias, esportes e rádio.
+- A confirmação do sinal consulta a emissora; no YouTube também confere o vídeo específico, em vez de confiar só no selo da lista.
+- O clique faz nova checagem. Para feeds oficiais HLS com acesso público, o vídeo pode tocar no player da Brava e mantém o player da emissora como alternativa. Se a transmissão terminar ou não permitir incorporação, a janela explica o motivo e permite tentar de novo.
+- Use a opção **Consultar situação dos canais** para ver inclusive os canais que não estão no ar.
+- Consulte as páginas oficiais de [TV Câmara](https://www2.camara.leg.br/camaranoticias/tv/aoVivo.html), [TV Cultura](https://culturaplay.tvcultura.com.br/embeds/13643-01-tv-cultura-ao-vivo) e [Canal Gov](https://canalgov.ebc.com.br/ao-vivo) para conferir a origem dos players.
+
+Validações: `node --experimental-strip-types --test tests/live-broadcast.test.mjs`, `npm run lint`, `npm run typecheck` e `npm run build`. Com o servidor na porta 4328 e Playwright para Python instalado, execute `python -m unittest discover -s tests -p test_brava_tv_browser.py`. O teste do navegador simula mudança de estado da emissora; a reprodução real deve ser verificada separadamente.
