@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090c0b">
-  <meta name="description" content="BRAVA TV: canais ao vivo, jornalismo, clássicos, faroeste, doramas e rádio em uma experiência de streaming.">
+  <meta name="description" content="BRAVA TV: canais de TV pública, notícias e esportes ao vivo em uma experiência de streaming.">
   <title>BRAVA TV — sua tela gratuita</title>
   <style>
     :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark;--bg:#090c0b;--panel:#141917;--text:#f7f5ef;--muted:#9da69e;--line:#ffffff16;--lime:#b9ed4a;--gold:#ffd27b;--max:1320px}
@@ -141,7 +141,7 @@
     .feature-art{min-height:144px;border-radius:16px;transform:none;box-shadow:none}
     .art-title{left:15px;bottom:12px}.art-title b{font-size:24px;margin-top:4px}.art-stamp{top:10px;left:12px;padding:4px 7px}
     .section{padding-top:22px;--accent:#a3dcff}
-    #radio{--accent:#d4b2ff}#youtube{--accent:#ffba91}#filmes{--accent:#ffdb83}#minha-lista{--accent:#faa7c0}
+    #youtube{--accent:#ffba91}#minha-lista{--accent:#faa7c0}
     .section-title{border-left:3px solid var(--accent);padding-left:9px}
     .section-sub a,#watch-original{text-decoration:underline;color:#b5e6fb}
     #watch-original{display:inline-block;margin-right:12px;font-weight:700;font-size:13px}
@@ -211,7 +211,7 @@
     <div class="wrap topbar">
       <a class="brand" href="#inicio" aria-label="BRAVA TV, início"><span class="brand-mark">B</span><span>BRAVA TV<small>STREAMING GRATUITO</small></span></a>
       <nav aria-label="Menu principal">
-        <a href="#ao-vivo">Ao vivo</a><a href="#tv-aberta">TV aberta</a><a href="#radio">Rádios</a><a href="#youtube">Esportes</a><a href="#noticias">Notícias</a><a href="#filmes">Filmes sob demanda</a><a href="#minha-lista">Minha lista</a><a href="/">Rádio Brava ↗</a>
+        <a href="#ao-vivo">Ao vivo</a><a href="#tv-aberta">TV aberta</a><a href="#youtube">Esportes</a><a href="#noticias">Notícias</a><a href="#minha-lista">Minha lista</a><a href="/">Rádio Brava ↗</a>
       </nav>
       <div class="tools">
         <label class="searchbox" aria-label="Buscar no catálogo"><span aria-hidden="true">⌕</span><input id="busca" type="search" placeholder="Buscar título" autocomplete="off"></label>
@@ -227,10 +227,9 @@
         <div class="hero-copy">
           <span class="eyebrow">Gratuito · Em português</span>
           <h1 id="hero-title">Brava TV</h1>
-          <p>TV pública, notícias, esportes e rádio. Escolha um sinal confirmado e assista sem sair do site.</p>
+          <p>TV pública, notícias e esportes. Escolha um sinal confirmado e assista sem sair do site.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#ao-vivo">Ver canais ao vivo</a>
-            <a class="btn btn-glass" href="#radio">Ouvir rádio</a>
           </div>
         </div>
         <aside class="hero-guide" aria-label="Como assistir">
@@ -271,26 +270,6 @@
       <p class="section-sub channel-note">Conferindo os sinais oficiais…</p>
     </section>
 
-    <section class="wrap section" id="filmes">
-      <div class="section-head"><div><h2 class="section-title">Filmes sob demanda</h2><p class="section-sub">Acervo gravado para assistir quando quiser.</p></div><span class="view-hint">Escolha o cartaz para abrir o player →</span></div>
-      <div class="rail">
-        <article class="tile searchable" data-id="the-great-train-robbery" data-search="the great train robbery grande roubo do trem faroeste western filme mudo biblioteca do congresso 1903">
-          <div class="poster" style="--art:linear-gradient(150deg,#385033,#a58b4f 51%,#634a31)"><span class="badge">Faroeste histórico</span><span class="poster-code">1903</span><div class="poster-title"><small>Cinema mudo · aventura</small><b>The Great Train Robbery</b><em>Curta da Library of Congress</em></div></div>
-          <div class="tile-info"><h3>The Great Train Robbery</h3><span>1903</span></div><button class="tile-action" type="button" data-play="youtube" data-title="The Great Train Robbery (1903) · acervo da Library of Congress" data-src="https://www.youtube-nocookie.com/embed/In3mRDX0uqk?autoplay=1&amp;rel=0">▶ Assistir filme</button>
-        </article>
-        <article class="tile searchable" data-id="mazzaropi" data-search="mazzaropi o puritano da rua augusta cinema brasileiro museu">
-          <div class="poster" style="--art:linear-gradient(145deg,#51422a,#a17d44 55%,#403521)"><span class="badge">Acervo Mazzaropi</span><span class="poster-code">BR</span><div class="poster-title"><small>Cinema brasileiro</small><b>Mazzaropi</b><em>O Puritano da Rua Augusta · vídeo oficial</em></div></div>
-          <div class="tile-info"><h3>Mazzaropi</h3><span>Acervo oficial</span></div><button class="tile-action" type="button" data-play="youtube" data-title="O Puritano da Rua Augusta · filme completo do Museu Mazzaropi" data-src="https://www.youtube-nocookie.com/embed/O9-B7NhllFY?autoplay=1&rel=0">▶ Assistir no player</button>
-        </article>
-</div>
-    </section>
-
-    <section class="wrap section" id="radio">
-      <div class="section-head"><h2 class="section-title">Rádios ao vivo</h2></div>
-      <div id="radio-rail" class="rail channel-rail" aria-label="Rádios ao vivo"></div>
-      <p class="section-sub channel-note">Conferindo a programação da emissora…</p>
-    </section>
-
     <details class="wrap section" id="situacao-dos-canais">
       <summary>Consultar situação dos canais</summary>
       <ul id="channel-status-list"></ul>
@@ -307,7 +286,7 @@
     </section>
 
     <section class="wrap section">
-      <div class="featured-player"><p><strong>Como funciona a BRAVA:</strong> títulos com player permitido abrem em uma janela de reprodução dentro deste site. Streams podem depender de transmissão ativa, localização ou regras do canal. Conteúdos sem player oficial incorporável ficam sinalizados sem atalho externo. “Antigo” não significa automaticamente “domínio público”.</p></div>
+      <div class="featured-player"><p><strong>Como funciona a BRAVA:</strong> títulos com player permitido abrem em uma janela de reprodução dentro deste site. Streams podem depender de transmissão ativa, localização ou regras do canal. Conteúdos sem player oficial incorporável ficam sinalizados sem atalho externo.</p></div>
     </section>
   </main>
 
@@ -326,7 +305,7 @@
   </dialog>
 
   <script type="module">
-    import { liveChannels } from "/brava-tv-online/live-catalog.js?v=pt-live1";
+    import { liveChannels as catalog } from "/brava-tv-online/live-catalog.js?v=pt-live1";
 
     (function(){
       var search=document.getElementById("busca"),dialog=document.getElementById("player"),frame=document.getElementById("playerFrame");
@@ -335,7 +314,8 @@
       var favoritesEmpty=document.getElementById("favoritesEmpty"),recentSection=document.getElementById("vistos-recentemente");
       var favoriteKey="brava-tv-online:v1:favorites",recentKey="brava-tv-online:v1:recent";
       const liveTemplate = document.getElementById("live-card");
-      const rails = { aberta: "public-rail", esportes: "sports-rail", noticias: "news-rail", radio: "radio-rail" };
+      const liveChannels = catalog.filter(station => station.section !== "radio");
+      const rails = { aberta: "public-rail", esportes: "sports-rail", noticias: "news-rail" };
       for (const station of liveChannels) {
         const card = liveTemplate.content.firstElementChild.cloneNode(true);
         card.dataset.id = station.id;
@@ -379,7 +359,6 @@
       }
       const floatButton = document.getElementById("floatPlayer");
       const floatHint = document.getElementById("floatHint");
-      let audioOnly = false;
       let selectedButton = null;
 
       const playbackStatus = document.getElementById("playback-status");
@@ -484,7 +463,7 @@
         iframe.allowFullscreen = true;
         iframe.referrerPolicy = "strict-origin-when-cross-origin";
         frame.replaceChildren(iframe);
-        floatButton.disabled = audioOnly;
+        floatButton.disabled = false;
       }
       async function openPlayer(button) {
         if (dialog.hasAttribute("data-docked")) setDocked(false);
@@ -498,12 +477,10 @@
         const id = button.dataset.id || card?.dataset.id;
         const station = liveId && liveChannels.find(item => item.id === liveId);
         selectedButton = button;
-        audioOnly = station?.id === "radio-mec";
-        floatButton.hidden = audioOnly;
         floatHint.hidden = true;
         updateWatchLink(button, Boolean(station));
         playerTitle.textContent = title;
-        playerSub.textContent = audioOnly ? "Somente áudio · sem imagem" : station ? "Transmissão oficial" : "Player oficial incorporado";
+        playerSub.textContent = station ? "Transmissão oficial" : "Player oficial incorporado";
         frame.replaceChildren();
         playbackMessage("");
         retryPlay.hidden = !station;
@@ -540,7 +517,7 @@
           const url = new URL(result.embed);
           if (!officialEmbeds.has(url.origin)) throw new Error("origem não autorizada");
           if (url.hostname === "www.youtube-nocookie.com" && !/^\/embed\/[A-Za-z0-9_-]{11}$/.test(url.pathname)) throw new Error("player inválido");
-          if (station.manifest && station.section !== "radio" && result.manifest === station.manifest) {
+          if (station.manifest && result.manifest === station.manifest) {
             void playLinear(station.manifest, url.href, title, ticket);
           } else {
             mountPlayer(url.href, title);
@@ -588,7 +565,7 @@
       }
       floatButton.addEventListener("click", async () => {
         const media = frame.firstElementChild;
-        if (!media || audioOnly || !dialog.open) return;
+        if (!media || !dialog.open) return;
         if (dialog.hasAttribute("data-docked")) {
           setDocked(false);
           return;
@@ -682,7 +659,7 @@
       const liveSummary = document.getElementById("live-summary");
       const liveRefresh = document.getElementById("refresh-live");
       function renderLiveOverview() {
-        const visible = liveChannels.filter(station => station.section !== "radio" && states.get(station.id) === "live");
+        const visible = liveChannels.filter(station => states.get(station.id) === "live");
         const order = ["tv-brasil", "tv-camara", "tv-cultura", "tv-senado"];
         const rank = (station) => order.includes(station.id) ? order.indexOf(station.id) : order.length;
         visible.sort((a, b) => rank(a) - rank(b));
@@ -719,7 +696,7 @@
           updateChannel(station, ["live", "offline", "blocked"].includes(state) ? state : "unknown");
         }
         renderLiveOverview();
-        const count = liveChannels.filter(station => station.section !== "radio" && states.get(station.id) === "live").length;
+        const count = liveChannels.filter(station => states.get(station.id) === "live").length;
         liveSummary.textContent = failed ? "A checagem falhou. Use Verificar canais para tentar de novo." :
           count + (count === 1 ? " sinal de TV confirmado" : " sinais de TV confirmados") + (clockLabel ? " · " + clockLabel + " (Brasília)" : "");
         checking = false;

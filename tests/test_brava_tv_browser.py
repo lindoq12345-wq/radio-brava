@@ -154,3 +154,25 @@ class BravaTVTest(unittest.TestCase):
                     dialog.get_by_role("button", name="Voltar ao player").click()
                 expect(dialog.get_by_role("button", name="Janela flutuante")).to_be_visible()
                 self.assertTrue(handle.evaluate("v => v.videoWidth === 320 && v === document.querySelector('#playerFrame video')"))
+
+    def test_grade_so_mostra_tv_e_mantem_atalho_para_a_radio(self):
+        page = self.browser.new_page(viewport={"width": 390, "height": 844})
+        self.addCleanup(page.close)
+        page.add_init_script("""
+          localStorage.setItem('brava-tv-online:v1:favorites', JSON.stringify(['radio-mec','mazzaropi','tv-brasil']));
+          localStorage.setItem('brava-tv-online:v1:recent', JSON.stringify(['mazzaropi','radio-mec','tv-brasil']));
+        """)
+        page.route("**/api/live/status", lambda r: r.fulfill(json={
+            "states": {"radio-mec": "live", "bandnews-fm": "live", "tv-brasil": "live"},
+        }))
+        page.goto(URL + "/brava-tv-online/")
+        expect(page.locator("#live-summary")).to_have_text("1 sinal de TV confirmado")
+        expect(page.locator('#filmes,#radio,[href="#filmes"],[href="#radio"]')).to_have_count(0)
+        expect(page.locator('[data-id="radio-mec"],[data-id="bandnews-fm"],[data-id="mazzaropi"]')).to_have_count(0)
+        status = page.locator("#channel-status-list")
+        expect(status).not_to_contain_text("Rádio MEC")
+        expect(status).to_contain_text("TV Brasil")
+        expect(page.locator('nav').get_by_text("Rádio Brava", exact=False)).to_have_attribute("href", "/")
+        expect(page.locator("#live-tv-rail").get_by_role("button", name="Reproduzir TV Brasil")).to_be_visible()
+        expect(page.locator("#favoritesRail").get_by_role("button", name="Reproduzir TV Brasil")).to_be_visible()
+        expect(page.locator("#recentRail").get_by_role("button", name="Reproduzir TV Brasil")).to_be_visible()
