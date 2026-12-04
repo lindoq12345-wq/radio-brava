@@ -11,3 +11,5 @@ next-env.d.ts
 /public/sw.js.map
 /public/swe-worker-*.js
 /public/swe-worker-*.js.map
+
+/public/brava-tv-online/vendor/

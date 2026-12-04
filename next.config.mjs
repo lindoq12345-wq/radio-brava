@@ -19,6 +19,9 @@ const withSerwist = withSerwistInit({
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  async rewrites() {
+    return [{ source: "/brava-tv-online", destination: "/brava-tv-online/index.html" }];
+  },
 };
 
 export default withSerwist(nextConfig);
