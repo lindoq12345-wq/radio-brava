@@ -159,6 +159,16 @@
       .badge{font-size:8px;padding:4px 7px}.poster-play:after{width:32px;height:32px;top:8px;right:8px}
     }
     .player-meta{flex:1}.float-player{border:1px solid #ffffff38;border-radius:999px;background:#233549;color:#fff;padding:8px 12px;font-size:12px;cursor:pointer}
+
+    /* Compact view keeps the same video element or iframe mounted. */
+    #player[data-docked][open]{position:fixed;z-index:35;inset:auto max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) auto;margin:0;width:min(390px,calc(100vw - 20px));max-width:none;max-height:calc(100dvh - 20px);overflow:auto;border-radius:13px;box-shadow:0 12px 35px #000b}
+    #player[data-docked] .player-top{gap:6px;padding:6px 9px}
+    #player[data-docked] .player-top button{min-height:44px;flex-shrink:0}
+    #player[data-docked] .close-player{min-width:44px}
+    #player[data-docked] .player-meta b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    #player[data-docked] .player-meta small,#player[data-docked] .player-caption{display:none}
+    #player[data-docked] #floatHint{font-size:11px;padding:5px 9px}
+    @media(max-width:520px){#player[data-docked][open]{width:min(310px,calc(100vw - 20px))}}
     .float-player:disabled{opacity:.65}#floatHint{margin:0;padding:8px 16px;background:#233549;font-size:12px}
     .channel-rail > .tile:not([data-state="live"]){display:none}
     .live-check{margin:.65rem 0;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
@@ -306,7 +316,7 @@
   </footer>
 
   <dialog id="player" aria-labelledby="playerTitle">
-    <div class="player-top"><div class="player-meta"><b id="playerTitle">Reproduzindo na BRAVA TV</b><small id="playerSub">Player oficial incorporado</small></div><button class="float-player" id="floatPlayer" type="button">Janela flutuante</button><button class="close-player" id="closePlayer" type="button" aria-label="Fechar player">×</button></div>
+    <div class="player-top"><div class="player-meta"><b id="playerTitle">Reproduzindo na BRAVA TV</b><small id="playerSub">Player oficial incorporado</small></div><button class="float-player" id="floatPlayer" type="button" aria-pressed="false">Janela flutuante</button><button class="close-player" id="closePlayer" type="button" aria-label="Fechar player">×</button></div>
     <p id="floatHint" role="status" hidden></p>
     <p id="playback-status" role="status" hidden></p>
     <button class="retry-play" id="retry-play" type="button" hidden>Verificar e tentar de novo</button>
@@ -369,7 +379,7 @@
       }
       const floatButton = document.getElementById("floatPlayer");
       const floatHint = document.getElementById("floatHint");
-      let floating = null;
+      let audioOnly = false;
       let selectedButton = null;
 
       const playbackStatus = document.getElementById("playback-status");
@@ -427,6 +437,8 @@
           video.load();
         };
         video.addEventListener("playing", () => { if (alive()) { clearTimeout(timer); playbackMessage(""); } });
+        video.addEventListener("enterpictureinpicture", () => { if (alive()) paintFloat(true); });
+        video.addEventListener("leavepictureinpicture", () => { if (alive()) paintFloat(); });
         video.addEventListener("error", () => fallback("Não foi possível reproduzir o sinal direto. Abrindo o player da emissora."));
         playbackMessage("Preparando o sinal oficial…");
         if (video.canPlayType("application/vnd.apple.mpegurl") === "probably") {
@@ -472,11 +484,12 @@
         iframe.allowFullscreen = true;
         iframe.referrerPolicy = "strict-origin-when-cross-origin";
         frame.replaceChildren(iframe);
-        floatButton.disabled = false;
+        floatButton.disabled = audioOnly;
       }
       async function openPlayer(button) {
-        if (floating) floating.close();
+        if (dialog.hasAttribute("data-docked")) setDocked(false);
         cancelOpening();
+        paintFloat();
         const src = button.getAttribute("data-src");
         if (!src) return;
         const liveId = src.match(/^\/api\/live\/([a-z0-9-]+)$/)?.[1];
@@ -485,10 +498,12 @@
         const id = button.dataset.id || card?.dataset.id;
         const station = liveId && liveChannels.find(item => item.id === liveId);
         selectedButton = button;
+        audioOnly = station?.id === "radio-mec";
+        floatButton.hidden = audioOnly;
         floatHint.hidden = true;
         updateWatchLink(button, Boolean(station));
         playerTitle.textContent = title;
-        playerSub.textContent = station ? "Transmissão oficial" : "Player oficial incorporado";
+        playerSub.textContent = audioOnly ? "Somente áudio · sem imagem" : station ? "Transmissão oficial" : "Player oficial incorporado";
         frame.replaceChildren();
         playbackMessage("");
         retryPlay.hidden = !station;
@@ -544,80 +559,81 @@
       retryPlay.addEventListener("click", () => { if (selectedButton) void openPlayer(selectedButton); });
       document.addEventListener("click",function(event){var fav=event.target.closest(".favorite-toggle");if(fav){var id=fav.getAttribute("data-favorite");if(favorites.has(id))favorites.delete(id);else favorites.add(id);writeList(favoriteKey,Array.from(favorites));renderCollections();applySearch();return;}var play=event.target.closest("[data-play]");if(play)openPlayer(play);});
       search.addEventListener("input",applySearch);
+      function showFloatHint(message) {
+        floatHint.textContent = message;
+        floatHint.hidden = !message;
+      }
+      function paintFloat(native = false) {
+        const docked = dialog.hasAttribute("data-docked");
+        floatButton.textContent = native ? "Voltar ao player" : docked ? "Ampliar" : "Janela flutuante";
+        floatButton.setAttribute("aria-pressed", String(native || docked));
+      }
+      function setDocked(docked) {
+        if (!dialog.open) return;
+        // Switch only the dialog's presentation. Never clone or move the live player:
+        // navigating a fresh iframe can interrupt picture while audio is still audible.
+        dialog.close();
+        dialog.toggleAttribute("data-docked", docked);
+        if (docked) dialog.show();
+        else dialog.showModal();
+        showFloatHint(docked ? "Miniatura nesta página" : "");
+        paintFloat();
+        floatButton.focus({preventScroll:true});
+      }
+      function leaveNative() {
+        if (document.pictureInPictureElement === frame.firstElementChild && document.exitPictureInPicture) {
+          return document.exitPictureInPicture().catch(() => {});
+        }
+        return Promise.resolve();
+      }
       floatButton.addEventListener("click", async () => {
-        const direct = frame.querySelector("video");
-        if (direct) {
+        const media = frame.firstElementChild;
+        if (!media || audioOnly || !dialog.open) return;
+        if (dialog.hasAttribute("data-docked")) {
+          setDocked(false);
+          return;
+        }
+        if (document.pictureInPictureElement === media) {
+          await leaveNative();
+          return;
+        }
+        if (media instanceof HTMLVideoElement && media.readyState >= 2 && media.videoWidth > 0 &&
+            document.pictureInPictureEnabled && typeof media.requestPictureInPicture === "function") {
+          floatButton.disabled = true;
           try {
-            if (!document.pictureInPictureEnabled || !direct.requestPictureInPicture) throw new Error("PiP indisponível");
-            await direct.requestPictureInPicture();
+            await media.requestPictureInPicture();
+            if (dialog.open && frame.firstElementChild === media && document.pictureInPictureElement === media) return;
           } catch {
-            floatHint.textContent = "Inicie o vídeo e use a opção de janela flutuante se o seu navegador oferecer esse recurso.";
-            floatHint.hidden = false;
+            // Some browsers or devices disallow OS-level PiP; the same picture stays available on this page.
+          } finally {
+            if (dialog.open && frame.firstElementChild === media) floatButton.disabled = false;
           }
-          return;
         }
-        const original = frame.querySelector("iframe");
-        const selected = selectedButton;
-        if (!original || !selected) return;
-        const showHint = (message) => {
-          floatHint.textContent = message;
-          floatHint.hidden = false;
-        };
-        if (!window.documentPictureInPicture || window !== window.top) {
-          showHint("Para usar a janela flutuante, abra a Brava TV diretamente no Edge ou Chrome no computador.");
-          return;
-        }
-        floatButton.disabled = true;
-        let mini;
-        try {
-          mini = await window.documentPictureInPicture.requestWindow({ width: 448, height: 288 });
-          if (!dialog.open || frame.firstElementChild !== original) {
-            mini.close();
-            return;
-          }
-          floating = mini;
-          mini.document.title = original.title + " · Brava TV";
-          const shell = mini.document.createElement("iframe");
-          shell.title = original.title;
-          shell.allow = original.allow;
-          shell.allowFullscreen = true;
-          shell.style.cssText = "display:block;width:100%;height:100vh;border:0;background:#090c0b";
-          mini.document.body.style.cssText = "margin:0;background:#090c0b";
-          const stream = original.cloneNode();
-          stream.src = original.src;
-          // A page on our own domain supplies the referrer required by embedded players.
-          shell.addEventListener("load", () => {
-            const screen = shell.contentDocument;
-            if (!screen?.getElementById("mini-screen") || floating !== mini) return;
-            if (!dialog.open || frame.firstElementChild !== original) {
-              mini.close();
-              return;
-            }
-            screen.title = original.title;
-            screen.getElementById("mini-title").textContent = original.title;
-            screen.getElementById("mini-return").onclick = () => {
-              window.focus();
-              openPlayer(selected);
-            };
-            closePlayer();
-            screen.getElementById("mini-screen").append(stream);
-          }, { once: true });
-          shell.src = new URL("/brava-tv-online/mini-player.html", location.origin).href;
-          mini.document.body.replaceChildren(shell);
-          mini.addEventListener("pagehide", () => {
-            if (floating === mini) floating = null;
-          }, { once: true });
-        } catch {
-          if (mini) mini.close();
-          showHint("O navegador não abriu a janela flutuante. Abra a Brava TV em uma aba própria e tente de novo.");
-        } finally {
-          floatButton.disabled = false;
-        }
+        if (dialog.open && frame.firstElementChild === media) setDocked(true);
       });
 
-      function closePlayer(){cancelOpening();frame.replaceChildren();if(dialog.open)dialog.close();else dialog.removeAttribute("open");}
-      document.getElementById("closePlayer").addEventListener("click",closePlayer);dialog.addEventListener("click",function(event){if(event.target===dialog)closePlayer();});dialog.addEventListener("close",function(){if(!dialog.open){cancelOpening();frame.replaceChildren();}});
-      document.addEventListener("keydown",function(event){if(event.key==="Escape"&&dialog.open){closePlayer();return;}if(event.key!=="ArrowLeft"&&event.key!=="ArrowRight")return;var tile=event.target.closest&&event.target.closest(".tile");if(!tile||event.target.matches("input,textarea"))return;var rail=tile.closest(".rail");if(!rail)return;var tiles=Array.prototype.slice.call(rail.querySelectorAll(".tile:not([hidden])")),index=tiles.indexOf(tile),step=event.key==="ArrowRight"?1:-1,next=index+step;while(next>=0&&next<tiles.length){var target=tiles[next].querySelector(".poster-play:not(:disabled),.favorite-toggle");if(target){event.preventDefault();target.focus();break;}next+=step;}});
+      function closePlayer() {
+        void leaveNative();
+        cancelOpening();
+        frame.replaceChildren();
+        dialog.removeAttribute("data-docked");
+        showFloatHint("");
+        paintFloat();
+        if (dialog.open) dialog.close();
+        else dialog.removeAttribute("open");
+      }
+      document.getElementById("closePlayer").addEventListener("click",closePlayer);
+      dialog.addEventListener("click", event => {
+        if (event.target === dialog && !dialog.hasAttribute("data-docked")) closePlayer();
+      });
+      dialog.addEventListener("close", () => {
+        if (dialog.open) return;
+        cancelOpening();
+        frame.replaceChildren();
+        dialog.removeAttribute("data-docked");
+        paintFloat();
+      });
+      document.addEventListener("keydown",function(event){if(event.key==="Escape"&&dialog.open&&(!dialog.hasAttribute("data-docked")||dialog.contains(document.activeElement))){closePlayer();return;}if(event.key!=="ArrowLeft"&&event.key!=="ArrowRight")return;var tile=event.target.closest&&event.target.closest(".tile");if(!tile||event.target.matches("input,textarea"))return;var rail=tile.closest(".rail");if(!rail)return;var tiles=Array.prototype.slice.call(rail.querySelectorAll(".tile:not([hidden])")),index=tiles.indexOf(tile),step=event.key==="ArrowRight"?1:-1,next=index+step;while(next>=0&&next<tiles.length){var target=tiles[next].querySelector(".poster-play:not(:disabled),.favorite-toggle");if(target){event.preventDefault();target.focus();break;}next+=step;}});
       var voiceButton=document.getElementById("voiceSearch"),voiceStatus=document.getElementById("voiceStatus"),Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
       if(Recognition){var recognition=new Recognition(),listening=false;recognition.lang="pt-BR";recognition.interimResults=false;recognition.maxAlternatives=1;recognition.onstart=function(){listening=true;voiceButton.classList.add("listening");voiceButton.setAttribute("aria-pressed","true");voiceStatus.textContent="Ouvindo… diga o título ou canal.";};recognition.onresult=function(event){search.value=event.results[0][0].transcript;applySearch();voiceStatus.textContent="Busca por voz: "+search.value;};recognition.onerror=function(event){voiceStatus.textContent=event.error==="not-allowed"||event.error==="service-not-allowed"?"Permita o microfone nas configurações do navegador.":"Não consegui reconhecer a fala. Tente novamente.";};recognition.onend=function(){listening=false;voiceButton.classList.remove("listening");voiceButton.setAttribute("aria-pressed","false");if(voiceStatus.textContent.indexOf("Ouvindo")===0)voiceStatus.textContent="Nenhuma fala reconhecida.";};voiceButton.addEventListener("click",function(){if(listening){recognition.stop();return;}voiceStatus.textContent="";try{recognition.start();}catch(error){voiceStatus.textContent="A pesquisa por voz já está em andamento.";}});}else{voiceButton.addEventListener("click",function(){voiceStatus.textContent="Busca por voz não disponível neste navegador.";});}
       const menuLinks = Array.from(document.querySelectorAll('nav a[href^="#"]'));

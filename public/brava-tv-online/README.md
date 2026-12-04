@@ -5,7 +5,7 @@ Uma experiência de streaming gratuita com canais, jornalismo, esporte, clássic
 ## Recursos
 
 - Página estática em `index.html`, servida pelo Next.js em `/brava-tv-online/`.
-- Players oficiais abrem dentro de uma janela na própria página.
+- Players oficiais abrem na própria página. **Janela flutuante** usa o modo nativo do navegador para vídeo direto quando disponível. Para players incorporados, ou se o modo nativo não estiver disponível, mantém o mesmo vídeo em uma miniatura no canto da página. Essa miniatura não fica sobre outros apps. **Ampliar** restaura sem recarregar. A Rádio MEC é somente áudio.
 - Busca por texto e voz em português do Brasil, se o navegador oferecer suporte.
 - Favoritos e vídeos abertos recentemente são guardados localmente no aparelho, sem conta.
 - Navegação dos cards por teclado/controle.

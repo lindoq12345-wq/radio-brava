@@ -48,3 +48,109 @@ class BravaTVTest(unittest.TestCase):
         dialog.get_by_role("button",name="Fechar player").click()
         expect(dialog).not_to_be_visible()
         self.assertEqual(errors,[])
+
+    def test_miniatura_incorporada_mantem_a_imagem_e_o_mesmo_player(self):
+        for width in (390, 1280):
+            with self.subTest(width=width):
+                page = self.browser.new_page(viewport={"width": width, "height": 820})
+                self.addCleanup(page.close)
+                requests, errors = [], []
+                page.on("pageerror", lambda error: errors.append(str(error)))
+                page.route("**/api/live/status", lambda r: r.fulfill(json={"states": {"tv-cultura": "live"}}))
+                page.route("**/api/live/tv-cultura?format=json",
+                           lambda r: r.fulfill(json={"state": "live", "embed": CULTURA}))
+                def fixture(r):
+                    requests.append(r.request.url)
+                    r.fulfill(content_type="text/html", body="""
+                    <body style="margin:0;background:#063"><div style="height:150px;color:white">Imagem da emissora</div></body>
+                    """)
+                page.route(CULTURA, fixture)
+                page.goto(URL + "/brava-tv-online/")
+                page.locator("#public-rail").get_by_role("button", name="Reproduzir TV Cultura").click()
+                dialog = page.locator("#player")
+                frame = dialog.frame_locator("iframe")
+                expect(frame.get_by_text("Imagem da emissora")).to_be_visible()
+                child = page.frame(url=CULTURA)
+                child.evaluate("window.tabToken = 43")
+                dialog.get_by_role("button", name="Janela flutuante").click()
+                expect(dialog).to_have_attribute("data-docked", "")
+                expect(frame.get_by_text("Imagem da emissora")).to_be_visible()
+                self.assertTrue(dialog.evaluate("node => !node.matches(':modal')"))
+                self.assertEqual(page.evaluate("getComputedStyle(document.querySelector('#player')).position"), "fixed")
+                bounds = dialog.locator(".player-frame").bounding_box()
+                self.assertGreater(bounds["height"], 100)
+                self.assertLessEqual(bounds["x"] + bounds["width"], width)
+                self.assertEqual(child.evaluate("window.tabToken"), 43)
+                page.locator("#busca").fill("cultura")
+                expect(frame.get_by_text("Imagem da emissora")).to_be_visible()
+                dialog.get_by_role("button", name="Ampliar").click()
+                self.assertTrue(dialog.evaluate("node => node.matches(':modal')"))
+                expect(frame.get_by_text("Imagem da emissora")).to_be_visible()
+                self.assertEqual(child.evaluate("window.tabToken"), 43)
+                self.assertEqual(len(requests), 1)
+                dialog.get_by_role("button", name="Fechar player").click()
+                expect(dialog.locator("iframe")).to_have_count(0)
+                self.assertEqual(errors, [])
+
+    def test_pip_do_navegador_so_abre_com_quadros_e_tem_fallback(self):
+        for reject_pip in (False, True):
+            with self.subTest(reject_pip=reject_pip):
+                page = self.browser.new_page(viewport={"width": 1200, "height": 820})
+                self.addCleanup(page.close)
+                manifest = "https://player-tvcultura.stream.uol.com.br/live/tvcultura.m3u8"
+                page.route("**/api/live/status", lambda r: r.fulfill(json={"states": {"tv-cultura": "live"}}))
+                page.route("**/api/live/tv-cultura?format=json", lambda r: r.fulfill(
+                    json={"state": "live", "embed": CULTURA, "manifest": manifest}))
+                page.add_init_script("""
+                    window.pipCalls = 0;
+                    Object.defineProperty(document, 'pictureInPictureEnabled', { value: true });
+                    let current = null;
+                    Object.defineProperty(document, 'pictureInPictureElement', { get: () => current });
+                    document.exitPictureInPicture = async () => {
+                      const old = current; current = null;
+                      old?.dispatchEvent(new Event('leavepictureinpicture'));
+                    };
+                    HTMLVideoElement.prototype.requestPictureInPicture = async function() {
+                      window.pipCalls++;
+                      if (!this.videoWidth || this.readyState < 2 || __REJECT__) throw Error('indisponível');
+                      current = this;
+                      this.dispatchEvent(new Event('enterpictureinpicture'));
+                    };
+                    window.Hls = class {
+                      static Events = {ERROR:'error', MANIFEST_PARSED:'ready'};
+                      static isSupported() { return true; }
+                      handlers = {};
+                      on(name, fn) { this.handlers[name] = fn; }
+                      loadSource() {}
+                      attachMedia(video) {
+                        const c = document.createElement('canvas'); c.width=320; c.height=180;
+                        const ctx = c.getContext('2d');
+                        this.interval = setInterval(() => {
+                          ctx.fillStyle = '#1ce573'; ctx.fillRect(0,0,320,180);
+                          ctx.clearRect(0,0,15 + Date.now()%90,12);
+                        }, 100);
+                        this.stream = c.captureStream(10);
+                        video.srcObject=this.stream;
+                        this.handlers.ready();
+                      }
+                      destroy() {clearInterval(this.interval); this.stream?.getTracks().forEach(x=>x.stop());}
+                    };
+                """.replace("__REJECT__", "true" if reject_pip else "false"))
+                page.goto(URL + "/brava-tv-online/")
+                page.locator("#public-rail").get_by_role("button", name="Reproduzir TV Cultura").click()
+                dialog = page.locator("#player")
+                page.wait_for_function("document.querySelector('#playerFrame video')?.videoWidth === 320")
+                video = dialog.locator("video")
+                handle = video.element_handle()
+                dialog.get_by_role("button", name="Janela flutuante").click()
+                self.assertEqual(page.evaluate("window.pipCalls"), 1)
+                if reject_pip:
+                    expect(dialog).to_have_attribute("data-docked", "")
+                    expect(video).to_be_visible()
+                    dialog.get_by_role("button", name="Ampliar").click()
+                else:
+                    expect(dialog.get_by_role("button", name="Voltar ao player")).to_be_visible()
+                    self.assertTrue(handle.evaluate("v => document.pictureInPictureElement === v"))
+                    dialog.get_by_role("button", name="Voltar ao player").click()
+                expect(dialog.get_by_role("button", name="Janela flutuante")).to_be_visible()
+                self.assertTrue(handle.evaluate("v => v.videoWidth === 320 && v === document.querySelector('#playerFrame video')"))
