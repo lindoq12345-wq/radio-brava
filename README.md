@@ -1,3 +1,9 @@
+# Rádio Brava — Free Online Radio Aggregator
+
+Free online radio aggregator — no ads, no sign-up. Next.js 14 (App Router) + TypeScript, Tailwind, Zustand, Radio Browser API, Leaflet/OpenStreetMap, PWA. Search by name, country and genre, favorites, sleep timer, interactive map, 5-band equalizer, installable PWA.
+
+> 🇧🇷 Versão em português abaixo.
+
 # Rádio Brava
 
 Agregador de rádios online **gratuitas, sem anúncios e sem cadastro**.
