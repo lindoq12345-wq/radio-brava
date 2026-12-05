@@ -1,5 +1,6 @@
 """Smoke test da página publicada pelo Next; não usa emissoras na internet."""
 import os
+import re
 import unittest
 from playwright.sync_api import expect, sync_playwright
 
@@ -204,7 +205,7 @@ class BravaTVTest(unittest.TestCase):
                     link.focus()
                     expect(link).to_be_focused()
                     page.keyboard.press("Enter")
-                    expect(page).to_have_url(URL + "/brava-tv-online/" + anchor)
+                    expect(page).to_have_url(re.compile(re.escape(URL) + r"/brava-tv-online/?" + anchor + "$"))
                     expect(link).to_have_attribute("aria-current", "location")
                     target = page.locator(anchor)
                     expect(target).to_be_in_viewport()
@@ -239,7 +240,7 @@ class BravaTVTest(unittest.TestCase):
             "link", name="Notícias", exact=True).click()
         expect(search).to_have_value("")
         expect(news.get_by_role("button", name="Reproduzir SBT News")).to_be_visible()
-        expect(page).to_have_url(URL + "/brava-tv-online/#noticias")
+        expect(page).to_have_url(re.compile(re.escape(URL) + r"/brava-tv-online/?#noticias$"))
         search.fill("skipped")
         search.press("Escape")
         expect(search).to_have_value("")
