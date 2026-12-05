@@ -19,8 +19,9 @@ const withSerwist = withSerwistInit({
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  async rewrites() {
-    return [{ source: "/brava-tv-online", destination: "/brava-tv-online/index.html" }];
+  async redirects() {
+    // Preserve old bookmarks without exposing the retired TV pages or assets.
+    return [{ source: "/brava-tv-online/:path*", destination: "/", permanent: false }];
   },
 };
 
