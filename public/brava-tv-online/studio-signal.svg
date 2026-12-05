@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 340" fill="none">
+ <defs>
+  <linearGradient id="screen" x1="70" x2="560" y1="40" y2="310" gradientUnits="userSpaceOnUse"><stop stop-color="#282548"/><stop offset=".52" stop-color="#17283e"/><stop offset="1" stop-color="#214653"/></linearGradient>
+  <linearGradient id="signal" x1="80" y1="230" x2="560" y2="105" gradientUnits="userSpaceOnUse"><stop stop-color="#c3adff"/><stop offset=".51" stop-color="#a0daef"/><stop offset="1" stop-color="#9df2cf"/></linearGradient>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24V0h24" stroke="#ced4ff" opacity=".12"/></pattern>
+  <radialGradient id="halo"><stop stop-color="#b0a0fa" stop-opacity=".21"/><stop offset="1" stop-color="#b0a0fa" stop-opacity="0"/></radialGradient>
+  <clipPath id="clip"><rect x="18" y="18" width="584" height="304" rx="26"/></clipPath>
+ </defs>
+ <g clip-path="url(#clip)">
+ <path fill="url(#screen)" d="M0 0h620v340H0z"/><path fill="url(#grid)" d="M0 0h620v340H0z"/>
+ <ellipse cx="319" cy="174" rx="207" ry="145" fill="url(#halo)"/>
+ <circle cx="310" cy="170" r="126" stroke="#c7beff" opacity=".18" stroke-dasharray="3 7"/>
+ <circle cx="310" cy="170" r="94" stroke="#c7beff" opacity=".21"/>
+ <circle cx="310" cy="170" r="65" stroke="#bcf6df" opacity=".22"/>
+ <circle cx="310" cy="170" r="40" fill="#132137" stroke="#ace9dd" stroke-width="1.5"/>
+ <path d="m300 154 26 16-26 16v-32Z" fill="#b9f8db"/>
+ <path d="M18 221h45l12-14 19 20 26-40 25 56 26-27 21 14 17-9h36m130-33h30l25-26 20 19 22-40 29 44 24-17 13 16h65" stroke="url(#signal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M48 75V48h27m470 0h27v27m0 190v27h-27m-470 0H48v-27" stroke="#b8c2f4" stroke-opacity=".58" stroke-width="1.5"/>
+ <circle cx="91" cy="80" r="4" fill="#ff9bab"/><circle cx="528" cy="266" r="4" fill="#9cf2cf"/>
+ <g stroke="#cfdaf3" stroke-opacity=".37" stroke-width="2" stroke-linecap="round"><path d="M104 80h30m352 186h23"/><path d="M51 251h17m484-157h17"/></g>
+ </g>
+ <rect x="18.5" y="18.5" width="583" height="303" rx="25.5" stroke="#bbd6ec" stroke-opacity=".36"/>
+</svg>

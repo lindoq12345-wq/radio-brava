@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090c0b">
+  <meta name="theme-color" content="#101325">
   <meta name="description" content="BRAVA TV: canais de TV pública, notícias e esportes ao vivo em uma experiência de streaming.">
-  <title>BRAVA TV — sua tela gratuita</title>
+  <title>Brava TV — canais ao vivo em português</title>
   <style>
     :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark;--bg:#090c0b;--panel:#141917;--text:#f7f5ef;--muted:#9da69e;--line:#ffffff16;--lime:#b9ed4a;--gold:#ffd27b;--max:1320px}
     *{box-sizing:border-box}
@@ -204,18 +204,32 @@
       .player-top button{min-height:44px}.float-player{padding:6px 8px}
     }
   </style>
+  <link rel="stylesheet" href="/brava-tv-online/studio.css?v=1">
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
   <header>
     <div class="wrap topbar">
       <a class="brand" href="#inicio" aria-label="BRAVA TV, início"><span class="brand-mark">B</span><span>BRAVA TV<small>STREAMING GRATUITO</small></span></a>
-      <nav aria-label="Menu principal">
-        <a href="#ao-vivo">Ao vivo</a><a href="#tv-aberta">TV aberta</a><a href="#youtube">Esportes</a><a href="#noticias">Notícias</a><a href="#minha-lista">Minha lista</a><a href="/">Rádio Brava ↗</a>
+      <nav id="menu-principal" class="tv-nav" aria-label="Menu principal">
+        <a href="#ao-vivo">Ao vivo</a>
+        <a href="#tv-aberta">TV aberta</a>
+        <a href="#youtube">Esportes</a>
+        <a href="#noticias">Notícias</a>
+        <a href="#minha-lista">Minha lista</a>
+        <a class="nav-external nav-jump" href="/">Rádio Brava <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </nav>
-      <div class="tools">
-        <label class="searchbox" aria-label="Buscar no catálogo"><span aria-hidden="true">⌕</span><input id="busca" type="search" placeholder="Buscar título" autocomplete="off"></label>
-        <button id="voiceSearch" class="voice" type="button" aria-label="Buscar com voz" aria-pressed="false" title="Buscar com voz">🎙</button>
+      <div class="tools search-tools" role="search" aria-label="Canais">
+        <div class="searchbox">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <input id="busca" type="search" aria-label="Buscar canais" placeholder="Buscar canais" autocomplete="off">
+          <button id="clearSearch" class="search-clear" type="button" aria-label="Limpar busca" title="Limpar busca" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <button id="voiceSearch" class="voice" type="button" aria-label="Buscar com voz" aria-pressed="false" title="Buscar com voz">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v3.5m-3 0h6"/></svg>
+        </button>
       </div>
     </div>
     <div class="wrap"><p id="voiceStatus" class="voice-status" aria-live="polite"></p></div>
@@ -225,19 +239,22 @@
     <section class="hero" id="inicio" aria-labelledby="hero-title">
       <div class="wrap hero-inner">
         <div class="hero-copy">
-          <span class="eyebrow">Gratuito · Em português</span>
-          <h1 id="hero-title">Brava TV</h1>
-          <p>TV pública, notícias e esportes. Escolha um sinal confirmado e assista sem sair do site.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#ao-vivo">Ver canais ao vivo</a>
+          <div class="studio-topline"><span class="studio-kicker eyebrow">BRAVA TV / GUIA AO VIVO</span></div>
+          <h1 id="hero-title">Sua TV ao vivo, <span>sem sair daqui.</span></h1>
+          <p>Escolha entre TV aberta e pública, notícias e esportes em português. Grátis e sem conta.</p>
+          <div class="hero-actions studio-quicklinks">
+            <a class="btn btn-primary" href="#ao-vivo"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m8 5 12 7-12 7V5Z"/></svg>Ver canais ao vivo</a>
+            <a class="btn btn-glass" href="#situacao-dos-canais">Situação dos canais</a>
           </div>
         </div>
         <aside class="hero-guide" aria-label="Como assistir">
-          <strong>Uma janela para cada transmissão</strong>
-          <span>A grade acompanha os sinais das emissoras. Confira a situação dos canais ou explore o acervo gravado.</span>
+          <img class="studio-signal-art" src="/brava-tv-online/studio-signal.svg" width="620" height="340" alt="" decoding="async">
+          <div class="studio-live-status"><strong>Players oficiais</strong><span>Assista no site ou use a janela flutuante.</span></div>
         </aside>
       </div>
     </section>
+
+    <p class="wrap search-feedback" id="searchFeedback" role="status" aria-atomic="true" tabindex="-1"></p>
 
     <template id="live-card">
       <article class="tile wide searchable live-card">
@@ -247,7 +264,7 @@
       </article>
     </template>
     <section class="wrap section" id="ao-vivo">
-      <div class="section-head"><h2 class="section-title">Ao vivo</h2></div>
+      <div class="section-head"><div><h2 class="section-title">Ao vivo</h2><p class="section-sub">Escolha um dos sinais confirmados pelas emissoras.</p></div></div>
       <div class="live-check"><button type="button" id="refresh-live">Verificar canais</button><span id="live-summary" class="section-sub" role="status">Conferindo os sinais oficiais…</span></div>
       <div id="live-tv-rail" class="rail channel-rail" aria-label="Ao vivo"></div>
       <p class="section-sub channel-note">Conferindo a programação da emissora…</p>
@@ -286,7 +303,7 @@
     </section>
 
     <section class="wrap section">
-      <div class="featured-player"><p><strong>Como funciona a BRAVA:</strong> títulos com player permitido abrem em uma janela de reprodução dentro deste site. Streams podem depender de transmissão ativa, localização ou regras do canal. Conteúdos sem player oficial incorporável ficam sinalizados sem atalho externo.</p></div>
+      <div class="featured-player"><p><strong>Como funciona a Brava TV:</strong> os vídeos vêm dos players oficiais. Se um canal sair do ar ou limitar a reprodução, a grade avisa. Em navegadores compatíveis, a janela flutuante pode sair da página; nos demais, vira uma miniatura dentro do site.</p></div>
     </section>
   </main>
 
@@ -341,7 +358,38 @@
       function renderCopies(ids,target){target.replaceChildren();ids.forEach(function(id){var source=sourceById.get(id);if(!source)return;var copy=source.cloneNode(true);copy.hidden=false;copy.classList.add("collection-copy");target.appendChild(copy);});}
       function renderCollections(){var ids=Array.from(favorites).filter(function(id){return sourceById.has(id);});renderCopies(ids,favoritesRail);favoritesEmpty.hidden=ids.length>0;renderCopies(recent,recentRail);recentSection.hidden=recent.length===0;updateFavoriteButtons();}
       sourceCards.forEach(function(card){if(card.querySelector(".favorite-toggle"))return;var id=card.getAttribute("data-id"),info=card.querySelector(".tile-info");if(!id||!card.querySelector(".poster-play")||!info)return;var button=document.createElement("button");button.type="button";button.className="favorite-toggle";button.setAttribute("data-favorite",id);info.appendChild(button);});
-      function applySearch(){var term=(search.value||"").trim().toLocaleLowerCase("pt-BR");document.querySelectorAll(".searchable").forEach(function(card){card.hidden=!!term&&!(card.innerText+" "+(card.getAttribute("data-search")||"")).toLocaleLowerCase("pt-BR").includes(term);});document.querySelectorAll("main .section").forEach(function(section){var items=section.querySelectorAll(".searchable");if(section.id==="minha-lista"||section.id==="vistos-recentemente"){section.hidden=!!term&&!Array.prototype.some.call(items,function(item){return !item.hidden;});return;}if(items.length)section.hidden=!!term&&!Array.prototype.some.call(items,function(item){return !item.hidden;});});}
+      const clearSearch = document.getElementById("clearSearch");
+      const searchFeedback = document.getElementById("searchFeedback");
+      function normalizeSearch(value) {
+        return value.trim().toLocaleLowerCase("pt-BR").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      }
+      function applySearch() {
+        const term = normalizeSearch(search.value);
+        const matches = new Set();
+        document.querySelectorAll(".searchable").forEach(card => {
+          const matchesTerm = !term || normalizeSearch(card.dataset.search || "").includes(term);
+          card.hidden = !matchesTerm;
+          if (term && matchesTerm) matches.add(card.dataset.id);
+        });
+        document.querySelectorAll("main .section").forEach(section => {
+          const items = Array.from(section.querySelectorAll(".searchable"));
+          if (section.id === "vistos-recentemente" && !items.length) {
+            section.hidden = true;
+          } else if (items.length || section.id === "minha-lista") {
+            section.hidden = Boolean(term) && !items.some(item => !item.hidden);
+          }
+        });
+        clearSearch.hidden = search.value.length === 0;
+        const feedback = !term ? "" : matches.size === 0 ? "Nenhum canal encontrado." :
+          matches.size === 1 ? "1 canal no catálogo para esta busca." : matches.size + " canais no catálogo para esta busca.";
+        if (searchFeedback.textContent !== feedback) searchFeedback.textContent = feedback;
+        markSection();
+      }
+      function resetSearch(restoreFocus = false) {
+        search.value = "";
+        applySearch();
+        if (restoreFocus) search.focus();
+      }
       function remember(id){if(!id||!sourceById.has(id))return;recent=[id].concat(recent.filter(function(saved){return saved!==id;})).slice(0,8);writeList(recentKey,recent);renderCollections();applySearch();}
       function updateWatchLink(button, live) {
         const link = document.getElementById("watch-original");
@@ -535,7 +583,17 @@
       }
       retryPlay.addEventListener("click", () => { if (selectedButton) void openPlayer(selectedButton); });
       document.addEventListener("click",function(event){var fav=event.target.closest(".favorite-toggle");if(fav){var id=fav.getAttribute("data-favorite");if(favorites.has(id))favorites.delete(id);else favorites.add(id);writeList(favoriteKey,Array.from(favorites));renderCollections();applySearch();return;}var play=event.target.closest("[data-play]");if(play)openPlayer(play);});
-      search.addEventListener("input",applySearch);
+      search.addEventListener("input", applySearch);
+      clearSearch.addEventListener("click", () => resetSearch(true));
+      search.addEventListener("keydown", event => {
+        if (event.key === "Escape" && search.value) {
+          event.preventDefault();
+          resetSearch(true);
+        } else if (event.key === "Enter" && normalizeSearch(search.value)) {
+          event.preventDefault();
+          searchFeedback.focus();
+        }
+      });
       function showFloatHint(message) {
         floatHint.textContent = message;
         floatHint.hidden = !message;
@@ -613,16 +671,29 @@
       document.addEventListener("keydown",function(event){if(event.key==="Escape"&&dialog.open&&(!dialog.hasAttribute("data-docked")||dialog.contains(document.activeElement))){closePlayer();return;}if(event.key!=="ArrowLeft"&&event.key!=="ArrowRight")return;var tile=event.target.closest&&event.target.closest(".tile");if(!tile||event.target.matches("input,textarea"))return;var rail=tile.closest(".rail");if(!rail)return;var tiles=Array.prototype.slice.call(rail.querySelectorAll(".tile:not([hidden])")),index=tiles.indexOf(tile),step=event.key==="ArrowRight"?1:-1,next=index+step;while(next>=0&&next<tiles.length){var target=tiles[next].querySelector(".poster-play:not(:disabled),.favorite-toggle");if(target){event.preventDefault();target.focus();break;}next+=step;}});
       var voiceButton=document.getElementById("voiceSearch"),voiceStatus=document.getElementById("voiceStatus"),Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
       if(Recognition){var recognition=new Recognition(),listening=false;recognition.lang="pt-BR";recognition.interimResults=false;recognition.maxAlternatives=1;recognition.onstart=function(){listening=true;voiceButton.classList.add("listening");voiceButton.setAttribute("aria-pressed","true");voiceStatus.textContent="Ouvindo… diga o título ou canal.";};recognition.onresult=function(event){search.value=event.results[0][0].transcript;applySearch();voiceStatus.textContent="Busca por voz: "+search.value;};recognition.onerror=function(event){voiceStatus.textContent=event.error==="not-allowed"||event.error==="service-not-allowed"?"Permita o microfone nas configurações do navegador.":"Não consegui reconhecer a fala. Tente novamente.";};recognition.onend=function(){listening=false;voiceButton.classList.remove("listening");voiceButton.setAttribute("aria-pressed","false");if(voiceStatus.textContent.indexOf("Ouvindo")===0)voiceStatus.textContent="Nenhuma fala reconhecida.";};voiceButton.addEventListener("click",function(){if(listening){recognition.stop();return;}voiceStatus.textContent="";try{recognition.start();}catch(error){voiceStatus.textContent="A pesquisa por voz já está em andamento.";}});}else{voiceButton.addEventListener("click",function(){voiceStatus.textContent="Busca por voz não disponível neste navegador.";});}
-      const menuLinks = Array.from(document.querySelectorAll('nav a[href^="#"]'));
-      function markSection() {
-        const line = document.querySelector("header").getBoundingClientRect().bottom + 45;
-        const current = menuLinks.filter(link => document.querySelector(link.hash).getBoundingClientRect().top <= line && !document.querySelector(link.hash).hidden)
-          .sort((a, b) => document.querySelector(b.hash).offsetTop - document.querySelector(a.hash).offsetTop)[0];
+      const menu = document.getElementById("menu-principal");
+      const menuLinks = Array.from(menu.querySelectorAll('a[href^="#"]'));
+      const menuSections = new Map(menuLinks.map(link => [link, document.getElementById(link.hash.slice(1))]));
+      function markSection(preferred) {
+        const line = menu.closest("header").getBoundingClientRect().bottom + 45;
+        const current = preferred || menuLinks.filter(link => {
+          const target = menuSections.get(link);
+          return target && !target.hidden && target.getBoundingClientRect().top <= line;
+        }).at(-1);
         for (const link of menuLinks) {
           if (link === current) link.setAttribute("aria-current", "location");
           else link.removeAttribute("aria-current");
         }
       }
+      menuLinks.forEach(link => link.addEventListener("click", event => {
+        if (event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        if (search.value) resetSearch();
+        markSection(link);
+      }));
+      window.addEventListener("hashchange", () => {
+        const matching = menuLinks.find(link => link.hash === location.hash && !menuSections.get(link)?.hidden);
+        markSection(matching);
+      });
       let scheduled = false;
       window.addEventListener("scroll", () => {
         if (scheduled) return;
