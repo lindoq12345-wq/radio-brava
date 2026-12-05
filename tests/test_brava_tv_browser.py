@@ -1,5 +1,6 @@
 """Smoke test da página publicada pelo Next; não usa emissoras na internet."""
 import os
+import re
 import unittest
 from playwright.sync_api import expect, sync_playwright
 
@@ -176,3 +177,101 @@ class BravaTVTest(unittest.TestCase):
         expect(page.locator("#live-tv-rail").get_by_role("button", name="Reproduzir TV Brasil")).to_be_visible()
         expect(page.locator("#favoritesRail").get_by_role("button", name="Reproduzir TV Brasil")).to_be_visible()
         expect(page.locator("#recentRail").get_by_role("button", name="Reproduzir TV Brasil")).to_be_visible()
+
+    def test_menu_responsivo_preserva_ancoras_e_nao_alarga_a_pagina(self):
+        anchors = {
+            "Ao vivo": "#ao-vivo",
+            "TV aberta": "#tv-aberta",
+            "Esportes": "#youtube",
+            "Notícias": "#noticias",
+            "Minha lista": "#minha-lista",
+        }
+        for width in (320, 390, 1280):
+            with self.subTest(width=width):
+                page = self.browser.new_page(
+                    viewport={"width": width, "height": 820}, reduced_motion="reduce")
+                self.addCleanup(page.close)
+                page.route("**/api/live/status", lambda r: r.fulfill(json={
+                    "states": {"tv-cultura": "live", "tv-brasil": "live", "sbt-news": "live"},
+                }))
+                page.goto(URL + "/brava-tv-online/")
+                expect(page.locator("#live-summary")).to_contain_text("3 sinais")
+                nav = page.get_by_role("navigation", name="Menu principal")
+                expect(nav).to_be_visible()
+                expect(nav.get_by_role("link", name="Rádio Brava")).to_have_attribute("href", "/")
+                for name, anchor in anchors.items():
+                    link = nav.get_by_role("link", name=name, exact=True)
+                    expect(link).to_have_attribute("href", anchor)
+                    link.focus()
+                    expect(link).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(re.compile(re.escape(URL) + r"/brava-tv-online/?" + anchor + "$"))
+                    expect(link).to_have_attribute("aria-current", "location")
+                    target = page.locator(anchor)
+                    expect(target).to_be_in_viewport()
+                    self.assertGreaterEqual(target.bounding_box()["y"] + 1,
+                                            page.locator("header").bounding_box()["height"])
+                    self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), width)
+
+    def test_busca_limpa_e_restaura_grade_com_menu_e_teclado(self):
+        page = self.browser.new_page(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
+        self.addCleanup(page.close)
+        page.route("**/api/live/status", lambda r: r.fulfill(json={
+            "states": {"tv-cultura": "live", "sbt-news": "live", "tv-brasil": "live"},
+        }))
+        page.goto(URL + "/brava-tv-online/")
+        search = page.locator("#busca")
+        live = page.locator("#live-tv-rail")
+        news = page.locator("#news-rail")
+        feedback = page.locator("#searchFeedback")
+        expect(live.get_by_role("button", name="Reproduzir TV Cultura")).to_be_visible()
+        search.fill("CÚLTURA")
+        expect(live.get_by_role("button", name="Reproduzir TV Cultura")).to_be_visible()
+        expect(live.get_by_role("button", name="Reproduzir TV Brasil")).to_have_count(0)
+        expect(news.get_by_role("button", name="Reproduzir SBT News")).to_have_count(0)
+        expect(feedback).to_contain_text("1 canal")
+        search.press("Enter")
+        expect(feedback).to_be_focused()
+        search.fill("um-canal-que-nao-existe")
+        expect(live.get_by_role("button", name="Reproduzir TV Cultura")).to_have_count(0)
+        expect(feedback).to_have_text("Nenhum canal encontrado.")
+        expect(page.locator("#clearSearch")).to_be_visible()
+        page.get_by_role("navigation", name="Menu principal").get_by_role(
+            "link", name="Notícias", exact=True).click()
+        expect(search).to_have_value("")
+        expect(news.get_by_role("button", name="Reproduzir SBT News")).to_be_visible()
+        expect(page).to_have_url(re.compile(re.escape(URL) + r"/brava-tv-online/?#noticias$"))
+        search.fill("skipped")
+        search.press("Escape")
+        expect(search).to_have_value("")
+        expect(page.locator("#clearSearch")).not_to_be_visible()
+        search.fill("cultura")
+        page.locator("#clearSearch").click()
+        expect(search).to_be_focused()
+        expect(search).to_have_value("")
+
+    def test_favorito_e_historico_continuam_apos_recarregar(self):
+        page = self.browser.new_page(viewport={"width": 390, "height": 844})
+        self.addCleanup(page.close)
+        page.route("**/api/live/status", lambda r: r.fulfill(json={
+            "states": {"tv-cultura": "live"},
+        }))
+        page.route("**/api/live/tv-cultura?format=json",
+                   lambda r: r.fulfill(json={"state": "live", "embed": CULTURA}))
+        page.route(CULTURA, lambda r: r.fulfill(content_type="text/html", body="<p>TV Cultura</p>"))
+        page.goto(URL + "/brava-tv-online/")
+        public = page.locator("#public-rail")
+        public.get_by_role("button", name="Salvar TV Cultura na Minha Lista").click()
+        remove = public.get_by_role("button", name="Remover TV Cultura da Minha Lista")
+        expect(remove).to_have_attribute("aria-pressed", "true")
+        public.get_by_role("button", name="Reproduzir TV Cultura").click()
+        expect(page.locator("#playerFrame iframe")).to_have_attribute("src", CULTURA)
+        page.get_by_role("button", name="Fechar player").click()
+        page.reload()
+        for selector in ("#favoritesRail", "#recentRail"):
+            expect(page.locator(selector).get_by_role(
+                "button", name="Reproduzir TV Cultura")).to_be_visible()
+        remove.click()
+        expect(page.locator("#favoritesEmpty")).to_be_visible()
+        expect(page.locator("#recentRail").get_by_role(
+            "button", name="Reproduzir TV Cultura")).to_be_visible()

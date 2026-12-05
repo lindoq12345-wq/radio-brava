@@ -6,7 +6,9 @@ Streaming gratuito com canais de TV pública, jornalismo e esportes. O atalho R�
 
 - Página estática em `index.html`, servida pelo Next.js em `/brava-tv-online/`.
 - Players oficiais abrem na própria página. **Janela flutuante** usa o modo nativo do navegador para vídeo direto quando disponível. Para players incorporados, ou se o modo nativo não estiver disponível, mantém o mesmo vídeo em uma miniatura no canto da página. Essa miniatura não fica sobre outros apps. **Ampliar** restaura sem recarregar.
-- Busca por texto e voz em português do Brasil, se o navegador oferecer suporte.
+- Menu responsivo na parte superior, com atalhos para as seções da grade.
+- Busca por texto com limpeza e feedback; busca por voz em português do Brasil se o navegador oferecer suporte.
+- Interface responsiva em `studio.css` e arte vetorial original em `studio-signal.svg`.
 - Favoritos e vídeos abertos recentemente são guardados localmente no aparelho, sem conta.
 - Navegação dos cards por teclado/controle.
 - Cards sem player web público mostram essa limitação e não abrem links externos.
