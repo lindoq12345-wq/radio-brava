@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101325">
-  <meta name="description" content="BRAVA TV: canais de TV pública, notícias e esportes ao vivo em uma experiência de streaming.">
+  <meta name="description" content="BRAVA TV: canais de TV pública, notícias, esportes e games ao vivo em uma experiência de streaming.">
   <title>Brava TV — canais ao vivo em português</title>
   <style>
     :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark;--bg:#090c0b;--panel:#141917;--text:#f7f5ef;--muted:#9da69e;--line:#ffffff16;--lime:#b9ed4a;--gold:#ffd27b;--max:1320px}
@@ -204,7 +204,7 @@
       .player-top button{min-height:44px}.float-player{padding:6px 8px}
     }
   </style>
-  <link rel="stylesheet" href="/brava-tv-online/studio.css?v=1">
+  <link rel="stylesheet" href="/brava-tv-online/studio.css?v=2">
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -213,8 +213,8 @@
       <a class="brand" href="#inicio" aria-label="BRAVA TV, início"><span class="brand-mark">B</span><span>BRAVA TV<small>STREAMING GRATUITO</small></span></a>
       <nav id="menu-principal" class="tv-nav" aria-label="Menu principal">
         <a href="#ao-vivo">Ao vivo</a>
-        <a href="#tv-aberta">TV aberta</a>
         <a href="#youtube">Esportes</a>
+        <a href="#games">Games e humor</a>
         <a href="#noticias">Notícias</a>
         <a href="#minha-lista">Minha lista</a>
         <a class="nav-external nav-jump" href="/">Rádio Brava <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
@@ -241,7 +241,7 @@
         <div class="hero-copy">
           <div class="studio-topline"><span class="studio-kicker eyebrow">BRAVA TV / GUIA AO VIVO</span></div>
           <h1 id="hero-title">Sua TV ao vivo, <span>sem sair daqui.</span></h1>
-          <p>Escolha entre TV aberta e pública, notícias e esportes em português. Grátis e sem conta.</p>
+          <p>Escolha entre TV aberta, notícias, esportes, games e humor em português. Grátis e sem conta.</p>
           <div class="hero-actions studio-quicklinks">
             <a class="btn btn-primary" href="#ao-vivo"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m8 5 12 7-12 7V5Z"/></svg>Ver canais ao vivo</a>
             <a class="btn btn-glass" href="#situacao-dos-canais">Situação dos canais</a>
@@ -264,14 +264,9 @@
       </article>
     </template>
     <section class="wrap section" id="ao-vivo">
-      <div class="section-head"><div><h2 class="section-title">Ao vivo</h2><p class="section-sub">Escolha um dos sinais confirmados pelas emissoras.</p></div></div>
+      <div class="section-head"><div><h2 class="section-title">Ao vivo</h2><p class="section-sub">TV aberta e pública em uma só grade. Esportes, games, humor e notícias têm seções próprias.</p></div></div>
       <div class="live-check"><button type="button" id="refresh-live">Verificar canais</button><span id="live-summary" class="section-sub" role="status">Conferindo os sinais oficiais…</span></div>
-      <div id="live-tv-rail" class="rail channel-rail" aria-label="Ao vivo"></div>
-      <p class="section-sub channel-note">Conferindo a programação da emissora…</p>
-    </section>
-    <section class="wrap section" id="tv-aberta">
-      <div class="section-head"><h2 class="section-title">TV aberta e pública</h2></div>
-      <div id="public-rail" class="rail channel-rail" aria-label="TV aberta e pública"></div>
+      <div id="public-rail" class="rail channel-rail" aria-label="TV aberta e pública ao vivo"></div>
       <p class="section-sub channel-note">Conferindo a programação da emissora…</p>
     </section>
 
@@ -279,6 +274,18 @@
       <div class="section-head"><h2 class="section-title">Esportes</h2></div>
       <div id="sports-rail" class="rail channel-rail" aria-label="Esportes"></div>
       <p class="section-sub channel-note">Conferindo a programação da emissora…</p>
+    </section>
+
+    <section class="wrap section" id="games">
+      <div class="section-head"><div><h2 class="section-title">Games e e-sports</h2><p class="section-sub">Competições em português nos canais oficiais do YouTube.</p></div></div>
+      <div id="games-rail" class="rail channel-rail" aria-label="Games e e-sports ao vivo"></div>
+      <p class="section-sub channel-note">Conferindo os canais de games…</p>
+    </section>
+
+    <section class="wrap section" id="humor">
+      <div class="section-head"><div><h2 class="section-title">Humor ao vivo</h2><p class="section-sub">Comédia brasileira em canais oficiais. Algumas atrações têm linguagem adulta.</p></div></div>
+      <div id="humor-rail" class="rail channel-rail" aria-label="Humor ao vivo"></div>
+      <p class="section-sub channel-note">Conferindo o sinal de humor…</p>
     </section>
 
     <section class="wrap section" id="noticias">
@@ -322,7 +329,7 @@
   </dialog>
 
   <script type="module">
-    import { liveChannels as catalog } from "/brava-tv-online/live-catalog.js?v=pt-live1";
+    import { liveChannels as catalog } from "/brava-tv-online/live-catalog.js?v=pt-live2";
 
     (function(){
       var search=document.getElementById("busca"),dialog=document.getElementById("player"),frame=document.getElementById("playerFrame");
@@ -332,12 +339,13 @@
       var favoriteKey="brava-tv-online:v1:favorites",recentKey="brava-tv-online:v1:recent";
       const liveTemplate = document.getElementById("live-card");
       const liveChannels = catalog.filter(station => station.section !== "radio");
-      const rails = { aberta: "public-rail", esportes: "sports-rail", noticias: "news-rail" };
+      const rails = { aberta: "public-rail", esportes: "sports-rail", games: "games-rail", humor: "humor-rail", noticias: "news-rail" };
+      const searchTopics = { aberta: "tv aberta tv pública", esportes: "esportes futebol jogos", games: "games gamers e-sports esports jogos", humor: "humor comédia entretenimento", noticias: "notícias jornalismo" };
       for (const station of liveChannels) {
         const card = liveTemplate.content.firstElementChild.cloneNode(true);
         card.dataset.id = station.id;
         card.dataset.state = "pending";
-        card.dataset.search = station.title + " ao vivo";
+        card.dataset.search = [station.title, searchTopics[station.section], "ao vivo"].join(" ");
         card.style.setProperty("--station-color", station.color);
         card.querySelector(".poster-title b").textContent = station.title;
         card.querySelector(".tile-info h3").textContent = station.title;
@@ -556,7 +564,7 @@
           if (result.state !== "live") {
             const state = ["offline", "blocked"].includes(result.state) ? result.state : "unknown";
             updateChannel(station, state);
-            renderLiveOverview();
+            updateStatusList(); applySearch();
             playbackMessage(state === "offline" ? "O canal saiu do ar. Você pode verificar de novo." :
               state === "blocked" ? "A emissora não permite reproduzir esta transmissão dentro do site." :
               "Não foi possível confirmar o sinal. Tente de novo em instantes.");
@@ -572,7 +580,7 @@
             playbackMessage("Se o vídeo não iniciar, toque em reproduzir no player oficial ou tente de novo.");
           }
           updateChannel(station, "live");
-          renderLiveOverview();
+          updateStatusList(); applySearch();
           remember(id || liveId);
         } catch {
           if (ticket === playerTicket) playbackMessage("O sinal não respondeu. Tente de novo sem sair da Brava TV.");
@@ -690,10 +698,17 @@
         if (search.value) resetSearch();
         markSection(link);
       }));
-      window.addEventListener("hashchange", () => {
+      function followSectionHash() {
+        if (location.hash === "#tv-aberta") {
+          // Endereços antigos continuam funcionando sem restaurar uma segunda grade.
+          if (search.value) resetSearch();
+          history.replaceState(history.state, "", "#ao-vivo");
+          document.getElementById("ao-vivo").scrollIntoView();
+        }
         const matching = menuLinks.find(link => link.hash === location.hash && !menuSections.get(link)?.hidden);
         markSection(matching);
-      });
+      }
+      window.addEventListener("hashchange", followSectionHash);
       let scheduled = false;
       window.addEventListener("scroll", () => {
         if (scheduled) return;
@@ -701,7 +716,7 @@
         requestAnimationFrame(() => { markSection(); scheduled = false; });
       }, { passive: true });
       renderCollections();
-      markSection();
+      followSectionHash();
       const states = new Map();
       const labels = { live: "Ao vivo", offline: "Fora do ar", pending: "Verificando", unknown: "Sinal não confirmado", blocked: "Incorporação não permitida" };
       function updateChannel(station, state) {
@@ -719,6 +734,8 @@
         note.hidden = !!rail.querySelector('[data-state="live"]');
         note.textContent = rail.querySelector('[data-state="pending"]')
           ? "Conferindo a programação da emissora…" : "Nenhuma transmissão confirmada nesta seção agora.";
+      }
+      function updateStatusList() {
         const list = document.getElementById("channel-status-list");
         list.replaceChildren(...liveChannels.map(channel => {
           const li = document.createElement("li");
@@ -726,23 +743,8 @@
           return li;
         }));
       }
-      const liveRail = document.getElementById("live-tv-rail");
       const liveSummary = document.getElementById("live-summary");
       const liveRefresh = document.getElementById("refresh-live");
-      function renderLiveOverview() {
-        const visible = liveChannels.filter(station => states.get(station.id) === "live");
-        const order = ["tv-brasil", "tv-camara", "tv-cultura", "tv-senado"];
-        const rank = (station) => order.includes(station.id) ? order.indexOf(station.id) : order.length;
-        visible.sort((a, b) => rank(a) - rank(b));
-        const shown = visible.slice(0, 6).map(station => station.id);
-        const previous = Array.from(liveRail.children, card => card.dataset.id);
-        if (shown.join(",") !== previous.join(",")) renderCopies(shown, liveRail);
-        updateFavoriteButtons();
-        applySearch();
-        const note = liveRail.parentElement.querySelector(".channel-note");
-        note.hidden = visible.length > 0;
-        note.textContent = "Nenhuma TV com sinal confirmado nesta checagem. Verifique novamente para acompanhar as transmissões.";
-      }
       let checking = false;
       let clockLabel = "";
       async function refreshChannels() {
@@ -766,7 +768,7 @@
           const state = results[station.id];
           updateChannel(station, ["live", "offline", "blocked"].includes(state) ? state : "unknown");
         }
-        renderLiveOverview();
+        updateStatusList(); applySearch();
         const count = liveChannels.filter(station => states.get(station.id) === "live").length;
         liveSummary.textContent = failed ? "A checagem falhou. Use Verificar canais para tentar de novo." :
           count + (count === 1 ? " sinal de TV confirmado" : " sinais de TV confirmados") + (clockLabel ? " · " + clockLabel + " (Brasília)" : "");

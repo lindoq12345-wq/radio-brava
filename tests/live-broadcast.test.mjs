@@ -21,6 +21,20 @@ test("a transmissão precisa ser ao vivo e pertencer à emissora", () => {
   assert.equal(inspectPlayer({ ...metadata, playabilityStatus: { status: "LOGIN_REQUIRED" } }, station).state, "unknown");
 });
 
+test("esporte e games não anunciam replay ou transmissão sem imagem como ao vivo", () => {
+  function classify(section, title) {
+    return inspectPlayer({ ...metadata, videoDetails: { ...metadata.videoDetails, title } },
+      { ...station, section }, id).state;
+  }
+  for (const section of ["esportes", "games"]) {
+    assert.notEqual(classify(section, "REPRISE | Final do campeonato"), "live");
+    assert.notEqual(classify(section, "Rodada ao vivo (sem imagem)"), "live");
+    assert.equal(classify(section, "AO VIVO | Final do campeonato"), "live");
+  }
+  // A regra de títulos se aplica apenas à cobertura de eventos de esportes e games.
+  assert.equal(classify("noticias", "Jornal ao vivo: O replay no esporte"), "live");
+});
+
 test("a fonte que proíbe incorporação não abre como transmissão ao vivo", () => {
   assert.equal(allowsExternalFrame(new Headers({ "x-frame-options": "SAMEORIGIN" })), false);
   assert.equal(allowsExternalFrame(new Headers({ "content-security-policy": "default-src https:; frame-ancestors 'none'" })), false);
@@ -60,6 +74,25 @@ test("a grade mantém IDs únicos e utiliza players divulgados pelas emissoras",
   assert.equal(liveChannels.find(x => x.id === "tv-camara").player, "https://www2.camara.leg.br/camaranoticias/tv/embedAoVivo.html");
   assert.equal(liveChannels.find(x => x.id === "canal-gov").manifest, "https://canalgov-stream.ebc.com.br/index.m3u8");
   assert.match(liveChannels.find(x => x.id === "tv-cultura").player, /\/embed$/);
+});
+
+test("o catálogo tem esportes, games e humor sem duplicar o canal oficial", () => {
+  const seenProviders = new Set();
+  const previousSports = new Set(["canal-goat", "lnf-tv", "volei-brasil"]);
+  assert.ok(liveChannels.some(x => x.section === "esportes" && !previousSports.has(x.id)));
+  assert.ok(liveChannels.some(x => x.section === "games"));
+  assert.ok(liveChannels.some(x => x.section === "humor" && x.id === "porta-tv"));
+  for (const entry of liveChannels) {
+    assert.ok(["aberta", "noticias", "esportes", "games", "humor", "radio"].includes(entry.section), entry.id);
+    const source = entry.channel;
+    if (source) {
+      assert.match(source, /^UC[A-Za-z0-9_-]{22}$/);
+      assert.ok(!seenProviders.has(source), "Emissora repetida: " + entry.title);
+      seenProviders.add(source);
+    } else {
+      assert.equal(new URL(entry.player).protocol, "https:");
+    }
+  }
 });
 
 test("o sinal linear exige segmento recente disponível e player permitido", async () => {
