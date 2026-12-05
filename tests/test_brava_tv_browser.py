@@ -174,16 +174,16 @@ class BravaTVTest(unittest.TestCase):
         expect(status).not_to_contain_text("Rádio MEC")
         expect(status).to_contain_text("TV Brasil")
         expect(page.locator('nav').get_by_text("Rádio Brava", exact=False)).to_have_attribute("href", "/")
-        expect(page.locator("#live-tv-rail").get_by_role("button", name="Reproduzir TV Brasil")).to_be_visible()
+        expect(page.locator("#ao-vivo #public-rail").get_by_role("button", name="Reproduzir TV Brasil")).to_be_visible()
         expect(page.locator("#favoritesRail").get_by_role("button", name="Reproduzir TV Brasil")).to_be_visible()
         expect(page.locator("#recentRail").get_by_role("button", name="Reproduzir TV Brasil")).to_be_visible()
 
     def test_menu_responsivo_preserva_ancoras_e_nao_alarga_a_pagina(self):
         anchors = {
             "Ao vivo": "#ao-vivo",
-            "TV aberta": "#tv-aberta",
             "Esportes": "#youtube",
             "Notícias": "#noticias",
+            "Games": "#games",
             "Minha lista": "#minha-lista",
         }
         for width in (320, 390, 1280):
@@ -198,9 +198,13 @@ class BravaTVTest(unittest.TestCase):
                 expect(page.locator("#live-summary")).to_contain_text("3 sinais")
                 nav = page.get_by_role("navigation", name="Menu principal")
                 expect(nav).to_be_visible()
+                expect(nav.get_by_role("link")).to_have_count(6)
+                expect(nav.locator('[href="#tv-aberta"]')).to_have_count(0)
+                expect(page.locator("#tv-aberta,#live-tv-rail")).to_have_count(0)
                 expect(nav.get_by_role("link", name="Rádio Brava")).to_have_attribute("href", "/")
                 for name, anchor in anchors.items():
-                    link = nav.get_by_role("link", name=name, exact=True)
+                    link = nav.locator(f'a[href="{anchor}"]')
+                    expect(link).to_have_accessible_name(re.compile(r"Games|Jogos", re.I) if name == "Games" else name)
                     expect(link).to_have_attribute("href", anchor)
                     link.focus()
                     expect(link).to_be_focused()
@@ -213,6 +217,76 @@ class BravaTVTest(unittest.TestCase):
                                             page.locator("header").bounding_box()["height"])
                     self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), width)
 
+    def test_atalho_antigo_de_tv_aberta_abre_a_grade_unica(self):
+        page = self.browser.new_page(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
+        self.addCleanup(page.close)
+        page.route("**/api/live/status", lambda r: r.fulfill(json={"states": {"tv-cultura": "live"}}))
+        page.goto(URL + "/brava-tv-online/#tv-aberta")
+        expect(page).to_have_url(re.compile(re.escape(URL) + r"/brava-tv-online/?#ao-vivo$"))
+        expect(page.locator("#ao-vivo #public-rail").get_by_role(
+            "button", name="Reproduzir TV Cultura")).to_be_in_viewport()
+        expect(page.get_by_role("navigation", name="Menu principal").locator('[href="#ao-vivo"]')
+               ).to_have_attribute("aria-current", "location")
+
+    def test_grade_unica_e_novos_canais_confirmados_de_esporte_games_e_humor(self):
+        page = self.browser.new_page(viewport={"width": 390, "height": 844})
+        self.addCleanup(page.close)
+        errors = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        groups = {}
+        states = {"tv-brasil": "live", "sbt-news": "live"}
+        official_video = "https://www.youtube-nocookie.com/embed/PtBR_live01"
+
+        def candidate_routes(request):
+            request.fulfill(json={"states": states})
+
+        page.route("**/api/live/status", candidate_routes)
+        page.goto(URL + "/brava-tv-online/")
+        channels = page.evaluate("""async () =>
+            (await import('/brava-tv-online/live-catalog.js')).liveChannels
+        """)
+        original_sports = {"canal-goat", "lnf-tv", "volei-brasil"}
+        groups["sports"] = [ch for ch in channels if ch["section"] == "esportes"
+                            and ch["id"] not in original_sports]
+        groups["games"] = [ch for ch in channels if ch["section"] == "games"]
+        self.assertGreaterEqual(len(groups["sports"]), 1, "Falta um novo canal oficial de esportes")
+        self.assertGreaterEqual(len(groups["games"]), 1, "Falta um canal oficial de games")
+        sport, game = groups["sports"][0], groups["games"][0]
+        humor = next((ch for ch in channels if ch["section"] == "humor"
+                      and ch["id"] == "porta-tv"), None)
+        self.assertIsNotNone(humor, "Falta o PortaTV na seção Humor")
+        offline_sport = groups["sports"][-1] if len(groups["sports"]) > 1 else next(
+            ch for ch in channels if ch["id"] == "volei-brasil")
+        states.update({sport["id"]: "live", game["id"]: "live", humor["id"]: "live",
+                       offline_sport["id"]: "offline"})
+        if len(groups["games"]) > 1:
+            states[groups["games"][-1]["id"]] = "blocked"
+        page.route(f'**/api/live/{game["id"]}?format=json', lambda r: r.fulfill(
+            json={"state": "live", "embed": official_video}))
+        page.route(official_video, lambda r: r.fulfill(content_type="text/html",
+                                                      body="<p>Imagem do canal de teste</p>"))
+        page.reload()
+        expect(page.locator("#live-summary")).to_contain_text("5 sinais")
+        for prefix, chosen in (("sports", sport), ("games", game), ("humor", humor)):
+            expect(page.locator(f'#{prefix}-rail').get_by_role(
+                "button", name=f'Reproduzir {chosen["title"]}')).to_be_visible()
+        expect(page.locator("#sports-rail").get_by_role(
+            "button", name=f'Reproduzir {offline_sport["title"]}')).to_have_count(0)
+        if len(groups["games"]) > 1:
+            expect(page.locator("#games-rail").get_by_role(
+                "button", name=f'Reproduzir {groups["games"][-1]["title"]}')).to_have_count(0)
+
+        guide_ids = page.locator(".channel-rail .live-card").evaluate_all(
+            "cards => cards.map(card => card.dataset.id)")
+        self.assertEqual(len(guide_ids), len(set(guide_ids)), "A grade repete canais")
+        for expected_id in ("tv-brasil", "sbt-news", sport["id"], game["id"], humor["id"]):
+            self.assertEqual(guide_ids.count(expected_id), 1)
+        page.locator("#games-rail").get_by_role("button", name=f'Reproduzir {game["title"]}').click()
+        expect(page.locator("#playerFrame iframe")).to_have_attribute("src", official_video)
+        expect(page.locator("#playerFrame").frame_locator("iframe").get_by_text(
+            "Imagem do canal de teste")).to_be_visible()
+        self.assertEqual(errors, [])
+
     def test_busca_limpa_e_restaura_grade_com_menu_e_teclado(self):
         page = self.browser.new_page(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
         self.addCleanup(page.close)
@@ -221,7 +295,7 @@ class BravaTVTest(unittest.TestCase):
         }))
         page.goto(URL + "/brava-tv-online/")
         search = page.locator("#busca")
-        live = page.locator("#live-tv-rail")
+        live = page.locator("#ao-vivo #public-rail")
         news = page.locator("#news-rail")
         feedback = page.locator("#searchFeedback")
         expect(live.get_by_role("button", name="Reproduzir TV Cultura")).to_be_visible()

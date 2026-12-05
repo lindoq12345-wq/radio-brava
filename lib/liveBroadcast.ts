@@ -1,4 +1,5 @@
 type Station = {
+  section?: string;
   channel?: string;
   video?: string;
   manifest?: string;
@@ -64,7 +65,7 @@ function liveVideo(id: string): Result {
 }
 
 type PlayerMetadata = {
-  videoDetails?: { videoId?: string; channelId?: string; isLiveContent?: boolean; isLive?: boolean };
+  videoDetails?: { videoId?: string; channelId?: string; title?: string; isLiveContent?: boolean; isLive?: boolean; isUpcoming?: boolean };
   microformat?: { playerMicroformatRenderer?: { liveBroadcastDetails?: { endTimestamp?: string; isLiveNow?: boolean } } };
   playabilityStatus?: { playableInEmbed?: boolean; status?: string };
 };
@@ -76,7 +77,11 @@ export function inspectPlayer(player: PlayerMetadata | null, station: Station, e
       || typeof video.videoId !== "string" || !/^[\w-]{11}$/.test(video.videoId)) return unknown;
   const broadcast = player?.microformat?.playerMicroformatRenderer?.liveBroadcastDetails;
   if (broadcast?.endTimestamp || broadcast?.isLiveNow === false || video.isLiveContent === false) return offline;
+  if (video.isUpcoming === true) return offline;
   if (video.isLive !== true && broadcast?.isLiveNow !== true) return unknown;
+  const title = (video.title ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  if ((station.section === "esportes" || station.section === "games")
+      && /\b(reprise|rerun|replay|sem image(?:m|ns)|s imagens|so narracao)\b/.test(title)) return offline;
   if (player.playabilityStatus?.playableInEmbed === false) return blocked;
   if (player.playabilityStatus?.status !== "OK") return unknown;
   return liveVideo(video.videoId);
