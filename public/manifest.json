@@ -1,7 +1,7 @@
 {
-  "name": "BRAVA — Rádio e TV",
+  "name": "Rádio Brava",
   "short_name": "BRAVA",
-  "description": "Rádio online, canais oficiais, filmes e esportes da BRAVA em um só lugar.",
+  "description": "Ouça estações de rádio on-line do Brasil e do mundo na Rádio Brava.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
@@ -12,8 +12,7 @@
   "lang": "pt-BR",
   "categories": [
     "music",
-    "entertainment",
-    "sports"
+    "entertainment"
   ],
   "icons": [
     {

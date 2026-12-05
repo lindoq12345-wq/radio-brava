@@ -22,9 +22,12 @@ const serwist = new Serwist({
   clientsClaim: true,
   navigationPreload: true,
   runtimeCaching: [
-    // Navegação: rede primeiro; se offline, usa a última cópia ou /offline.
+    // Não servir cópias antigas da Brava TV, que foi retirada do ar.
+    // Para as demais páginas, buscar na rede antes de usar o cache.
     {
-      matcher: ({ request }) => request.mode === "navigate",
+      matcher: ({ request, url, sameOrigin }) =>
+        request.mode === "navigate" &&
+        !(sameOrigin && /^\/brava-tv-online(?:\/|$)/.test(url.pathname)),
       handler: new NetworkFirst({
         cacheName: "rb-pages",
         networkTimeoutSeconds: 4,

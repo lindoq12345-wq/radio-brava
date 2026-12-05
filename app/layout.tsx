@@ -5,8 +5,8 @@ import Player from "@/components/Player";
 import { ThemeProvider } from "@/components/ThemeProvider";
 
 export const metadata: Metadata = {
-  title: "BRAVA — Rádio e TV",
-  description: "Rádio online, canais oficiais, filmes e esportes da BRAVA em um só lugar.",
+  title: "Rádio Brava",
+  description: "Ouça estações de rádio on-line do Brasil e do mundo na Rádio Brava.",
   applicationName: "BRAVA",
   manifest: "/manifest.json",
   icons: {
