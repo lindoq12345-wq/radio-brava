@@ -11,6 +11,8 @@ Next.js 14 (App Router) + TypeScript, Tailwind, Zustand, Radio Browser API,
 Leaflet/OpenStreetMap, next-themes e PWA com Serwist. 100% gratuito, sem chaves de API.
 
 ## Recursos
+- Menu para cursos da BravaCode Academy, Radar de notícias e Radar do Esporte.
+- Compartilhamento da Rádio Brava por WhatsApp, Facebook, X, cópia do link e menu do dispositivo quando disponível.
 
 - Busca por nome, filtro por país e gênero (`/json/countries` e `/json/tags`)
 - Favoritos (persistem no navegador) com botão que filtra a lista

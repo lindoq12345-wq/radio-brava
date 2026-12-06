@@ -2,6 +2,7 @@
 
 import { Heart, List, Loader2, Map as MapIcon, Shuffle } from "lucide-react";
 import { useMemo, useState } from "react";
+import BravaNavigation from "@/components/BravaNavigation";
 import Filters from "@/components/Filters";
 import InstallButton from "@/components/InstallButton";
 import MapView from "@/components/MapView";
@@ -100,7 +101,9 @@ export default function HomePage() {
         </div>
       </header>
 
-      <div className="space-y-3">
+      <BravaNavigation />
+
+      <div id="ouvir" tabIndex={-1} className="scroll-mt-4 space-y-3">
         <SearchBar value={query} onChange={setQuery} />
         <Filters country={country} tag={tag} onCountry={setCountry} onTag={setTag} />
 
@@ -158,7 +161,7 @@ export default function HomePage() {
         {view === "map" ? (
           <MapView stations={mapItems} loading={loading} />
         ) : loading ? (
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {Array.from({ length: 9 }, (_, i) => (
               <li key={i} className="h-[92px] animate-pulse rounded-xl bg-zinc-100 dark:bg-zinc-900" />
             ))}
@@ -173,7 +176,7 @@ export default function HomePage() {
           </p>
         ) : (
           <>
-            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {listItems.map((s) => (
                 <StationCard key={s.stationuuid} station={s} />
               ))}
