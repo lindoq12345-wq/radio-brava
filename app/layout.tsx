@@ -7,6 +7,15 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 export const metadata: Metadata = {
   title: "Rádio Brava",
   description: "Ouça estações de rádio on-line do Brasil e do mundo na Rádio Brava.",
+  metadataBase: new URL("https://radio-brava.vercel.app"),
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "Rádio Brava",
+    description: "Estações do Brasil e do mundo para ouvir grátis, sem cadastro.",
+    url: "/",
+    locale: "pt_BR",
+    type: "website",
+  },
   applicationName: "BRAVA",
   manifest: "/manifest.json",
   icons: {
