@@ -1,6 +1,10 @@
 # Rádio Brava — Free Online Radio Aggregator
 
+**Live demo: https://radio-brava.vercel.app**
+
 Free online radio aggregator — no ads, no sign-up. Next.js 14 (App Router) + TypeScript, Tailwind, Zustand, Radio Browser API, Leaflet/OpenStreetMap, PWA. Search by name, country and genre, favorites, sleep timer, interactive map, 5-band equalizer, installable PWA.
+
+Self-directed portfolio project — built while studying Systems Analysis and Development at Anhanguera.
 
 > 🇧🇷 Versão em português abaixo.
 
