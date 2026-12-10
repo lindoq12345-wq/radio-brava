@@ -9,7 +9,26 @@ export const dynamic = "force-dynamic";
 const verifier = new SkillRequestSignatureVerifier();
 const MAX_CLOCK_SKEW_MS = 150_000;
 const HELP_TEXT =
-  "Você pode pedir para tocar uma rádio pelo nome, ou dizer tocar uma rádio popular.";
+  "Você pode dizer tocar esporte de Goiás, pedir uma rádio pelo nome, ou dizer tocar uma rádio popular.";
+
+type PlayableStation = Pick<RBStation, "stationuuid" | "name" | "url" | "url_resolved">;
+const GOIAS_STREAM = "https://casthttps.suaradionanet.net/13633/stream";
+const GOIAS_RADIO: PlayableStation = {
+  stationuuid: "brava-live-bandeirantes-go",
+  name: "Rádio Bandeirantes Goiânia",
+  url: GOIAS_STREAM,
+  url_resolved: GOIAS_STREAM,
+};
+const GOIAS_ALIASES = new Set([
+  "bandeirantes goiania", "bandeirantes de goiania", "bandeirantes goias",
+  "bandeirantes go", "bandeirantes 98 7", "bandeirantes goiania 98 7", "bandeirantes goiania fm",
+]);
+
+function getGoiasRadio(name: string) {
+  const normalized = name.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ").trim().replace(/^radio /, "");
+  return GOIAS_ALIASES.has(normalized) ? GOIAS_RADIO : undefined;
+}
 
 type AlexaRequest = {
   type?: string;
@@ -61,7 +80,12 @@ function say(text: string, shouldEndSession = true, directives?: unknown[]) {
 
 function isCompatibleStation(station: RBStation): boolean {
   const streamUrl = station.url_resolved || station.url || "";
-  if (!streamUrl.startsWith("https://")) return false;
+  try {
+    const url = new URL(streamUrl);
+    if (url.protocol !== "https:" || url.port || url.username || url.password) return false;
+  } catch {
+    return false;
+  }
 
   const codec = (station.codec || "").toUpperCase();
   if (codec && !/(MP3|AAC)/.test(codec)) return false;
@@ -72,7 +96,7 @@ function isCompatibleStation(station: RBStation): boolean {
   return true;
 }
 
-function play(station: RBStation, offsetInMilliseconds = 0, text?: string) {
+function play(station: PlayableStation, offsetInMilliseconds = 0, text?: string) {
   const streamUrl = station.url_resolved || station.url;
   return say(
     text ?? `Tocando ${station.name}.`,
@@ -143,11 +167,7 @@ async function handleRequest(envelope: AlexaEnvelope): Promise<NextResponse> {
   }
 
   if (requestType === "LaunchRequest") {
-    const station = (await findStations())[0];
-    if (!station) {
-      return say("Não encontrei uma rádio compatível agora. Tente novamente mais tarde.");
-    }
-    return play(station, 0, `Bem-vindo à Rádio Brava. Tocando ${station.name}.`);
+    return say(`Bem-vindo à Rádio Brava. ${HELP_TEXT}`, false);
   }
 
   if (requestType !== "IntentRequest") return say(HELP_TEXT, false);
@@ -157,11 +177,15 @@ async function handleRequest(envelope: AlexaEnvelope): Promise<NextResponse> {
   if (intentName === "PlayStationIntent") {
     const name = request.intent?.slots?.stationName?.value?.trim();
     if (!name) return say("Qual rádio você quer ouvir?", false);
-    const station = (await findStations(name))[0];
+    const station = getGoiasRadio(name) ?? (await findStations(name))[0];
     if (!station) {
       return say(`Não encontrei uma rádio compatível com o nome ${name}. Tente outro nome.`);
     }
     return play(station);
+  }
+
+  if (intentName === "PlayGoiasSportsIntent") {
+    return play(GOIAS_RADIO, 0, "Tocando a Rádio Bandeirantes Goiânia ao vivo. As narrações seguem a programação da emissora.");
   }
 
   if (intentName === "PlayPopularIntent") {
@@ -176,6 +200,9 @@ async function handleRequest(envelope: AlexaEnvelope): Promise<NextResponse> {
 
   if (intentName === "AMAZON.ResumeIntent") {
     const player = envelope.context?.AudioPlayer;
+    if (player?.token === GOIAS_RADIO.stationuuid) {
+      return play(GOIAS_RADIO, 0, `Retomando ${GOIAS_RADIO.name} ao vivo.`);
+    }
     const station = player?.token ? await findStationById(player.token) : undefined;
     if (!station) return say("Não consegui retomar. Peça para tocar uma rádio pelo nome.");
     return play(station, player?.offsetInMilliseconds ?? 0, `Retomando ${station.name}.`);

@@ -19,6 +19,16 @@
           ]
         },
         {
+          "name": "PlayGoiasSportsIntent",
+          "slots": [],
+          "samples": [
+            "tocar esporte de Goiás",
+            "ouvir esporte de Goiás",
+            "tocar rádio esportiva de Goiânia",
+            "ouvir rádio esportiva de Goiânia"
+          ]
+        },
+        {
           "name": "PlayPopularIntent",
           "slots": [],
           "samples": [

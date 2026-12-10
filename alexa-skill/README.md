@@ -1,6 +1,6 @@
 # Skill Alexa da Rádio Brava
 
-A skill permite dizer **“Alexa, abrir Rádio Brava”** para iniciar uma estação popular, ou pedir uma estação pelo nome. O serviço da skill usa a rota `/api/alexa` hospedada junto ao app Next.js na Vercel.
+A skill permite dizer **“Alexa, abrir Rádio Brava”** para abrir o catálogo por voz. No Echo Dot, peça **“tocar esporte de Goiás”** para ouvir a Bandeirantes Goiânia ao vivo, **“tocar Bandeirantes Goiânia”** ou **“tocar uma rádio popular”**. O comando é de áudio; a programação esportiva depende da emissora. O serviço da skill usa a rota `/api/alexa` hospedada junto ao app Next.js na Vercel.
 
 ## Arquivos
 
@@ -9,14 +9,14 @@ A skill permite dizer **“Alexa, abrir Rádio Brava”** para iniciar uma esta�
 
 ## Configuração necessária
 
-1. No [Alexa Developer Console](https://developer.amazon.com/alexa/console/ask), crie uma skill chamada **Rádio Brava**, selecione o idioma **Português (BR)**, o tipo **Outro** e o modelo **Personalizado**.
+1. No [Alexa Developer Console](https://developer.amazon.com/alexa/console/ask), abra a skill **Rádio Brava** existente ou, se ainda não houver uma, crie-a, selecione o idioma **Português (BR)**, o tipo **Outro** e o modelo **Personalizado**.
 2. Em **Build → JSON Editor**, substitua o conteúdo pelo arquivo `interactionModels/custom/pt-BR.json`, salve e clique em **Build Model**.
 3. Em **Build → Interfaces**, habilite **Audio Player** e salve.
 4. Em **Endpoint**, selecione **HTTPS** e informe `https://SEU-DOMINIO-VERCEL/api/alexa`. Use o domínio estável do projeto, não o endereço temporário de uma prévia.
 5. Copie o ID da skill exibido no console Alexa. Na Vercel, adicione a variável `ALEXA_SKILL_ID` com esse valor nos ambientes **Production** e **Preview**, depois faça um novo deploy.
-6. Na aba **Test**, habilite o teste da skill e diga **“Alexa, abrir Rádio Brava”**.
+6. Na aba **Test**, habilite o teste da skill e diga **“Alexa, abrir Rádio Brava”**, seguido de **“tocar esporte de Goiás”**. Confira se o dispositivo começa a tocar, pausa e retoma a estação.
 
-O endpoint valida a assinatura da Amazon, a data da solicitação (tolerância máxima de 150 segundos) e o ID configurado da skill. As estações são consultadas na Radio Browser; só são oferecidos streams HTTPS, com codec MP3/AAC quando informado e bitrate dentro do limite aceito pelo AudioPlayer.
+O endpoint valida a assinatura da Amazon, a data da solicitação (tolerância máxima de 150 segundos) e o ID configurado da skill. A Bandeirantes Goiânia usa o áudio oficial da emissora. As demais estações são consultadas na Radio Browser; só são oferecidos streams HTTPS na porta 443, com codec MP3/AAC quando informado e bitrate dentro do limite aceito pelo AudioPlayer.
 
 ## Implantação do repositório atual
 
